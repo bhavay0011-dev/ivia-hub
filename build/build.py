@@ -1,0 +1,389 @@
+"""IVIA Solutions group hub (www.iviasolutions.in). Run from the site root: python3 build/build.py
+Generates every page, redirect stubs for the old Solutions URLs, sitemap.xml, robots.txt, llms.txt and the chat KB."""
+import os, re, json, html, datetime, subprocess
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+V = 1  # bump on every CSS/JS change (cache-busting)
+SITE = 'https://www.iviasolutions.in'
+MKT = 'https://marketing.iviasolutions.in'
+NAME = 'IVIA Solutions'
+EMAIL, SUPPORT = 'connect@iviasolutions.in', 'support@iviasolutions.in'
+PHONE, PHONE_E164, WA = '+91 86070 70505', '+918607070505', '918607070505'
+MOTION = 'https://cdn.jsdelivr.net/npm/motion@15.0.1/dist/motion.js'
+INDEXNOW = '003766d8b3ae4c6ff58a90e2e03188e4'
+ORG = SITE + '/#org'
+E = lambda s: html.escape(s, quote=True)
+
+SUMMARY = ('IVIA Solutions is an India-based group of three companies that work with businesses in India and worldwide. '
+           'IVIA Marketing runs performance marketing, SEO and GEO. IVIA Studio designs and builds websites, online stores, apps and AI assistants. '
+           'IVIA Technologies engineers software, AI agents, cloud and data systems.')
+
+CO = [
+    dict(key='marketing', name='IVIA Marketing', url='https://marketing.iviasolutions.in', verb='Grow',
+         line='Performance marketing for D2C and ecommerce brands',
+         about='Meta Ads, Google Ads, Amazon and marketplace advertising, creative, social media, SEO and GEO, tracking and marketing mix modelling, run by one team that reports in revenue, not clicks.',
+         svcs=['Meta Ads', 'Google Ads', 'Amazon & marketplaces', 'Performance creative', 'SEO & GEO', 'Analytics & tracking', 'Marketing mix modelling', 'Email & WhatsApp']),
+    dict(key='studio', name='IVIA Studio', url='https://studio.iviasolutions.in', verb='Launch',
+         line='Websites, stores and AI assistants for growing businesses',
+         about='Websites, Shopify and WooCommerce stores, mobile and web apps, AI chatbots, voice agents and WhatsApp bots, designed and coded from scratch and built SEO and GEO-ready.',
+         svcs=['Websites', 'Shopify & WooCommerce', 'Mobile & web apps', 'AI chatbots', 'WhatsApp bots', 'Local SEO & Google Business Profile']),
+    dict(key='tech', name='IVIA Technologies', url='https://tech.iviasolutions.in', verb='Scale',
+         line='Software engineering, AI, cloud and data',
+         about='AI strategy and agents, generative AI, product and enterprise engineering, mobile apps, cloud and DevOps, data platforms, cybersecurity, QA and commerce engineering for companies that run on software.',
+         svcs=['AI strategy & agents', 'Generative AI', 'Product engineering', 'Mobile & enterprise apps', 'Cloud & DevOps', 'Data & analytics', 'Cybersecurity', 'Commerce engineering']),
+]
+C = {c['key']: c for c in CO}
+
+NEEDS = [
+    ('More sales from Meta, Google or Amazon ads', 'marketing'),
+    ('Rank on Google and get cited by AI search (SEO and GEO)', 'marketing'),
+    ('Tracking and dashboards I can trust', 'marketing'),
+    ('A new website, landing page or online store', 'studio'),
+    ('A chatbot or WhatsApp bot that answers customers', 'studio'),
+    ('An app for my customers or my team', 'studio'),
+    ('An AI agent that works inside our systems', 'tech'),
+    ('A custom platform, integration or enterprise app', 'tech'),
+    ('Cloud migration, DevOps or security for what we run', 'tech'),
+]
+
+TOGETHER = [
+    ('One conversation', 'Tell us the goal once. We bring in the company, or companies, that fit and you get one point of contact.'),
+    ('The right specialists', 'Ad buyers run ads, designers design, engineers engineer. Nobody is stretched across work they do not do every day.'),
+    ('One set of numbers', 'Tracking, site and campaigns are built to the same plan, so marketing results and product data agree.'),
+]
+
+FAQ = [
+    ('What is IVIA Solutions?', SUMMARY),
+    ('Which IVIA company should I talk to?', 'For ads, SEO, GEO and growth, talk to IVIA Marketing. For a website, online store, app or chatbot, talk to IVIA Studio. For custom software, AI agents, cloud, data or security, talk to IVIA Technologies. Not sure? Write to ' + EMAIL + ' and we will route you.'),
+    ('Can one team handle my ads and my website together?', 'Yes. IVIA Marketing and IVIA Studio often work on the same brand: Studio builds the site or store and Marketing runs the campaigns and tracking, under one plan and one point of contact.'),
+    ('Where is IVIA Solutions based?', 'In India. All three companies work remotely with clients in India and worldwide, over video calls, WhatsApp and email.'),
+    ('How do I contact IVIA Solutions?', f'Email {EMAIL} for new work, {SUPPORT} if you are an existing client, or WhatsApp or call {PHONE}.'),
+    ('Where did the old iviasolutions.in marketing pages go?', 'They moved to marketing.iviasolutions.in, the new home of IVIA Marketing. Old links redirect automatically to the same page there.'),
+]
+
+PAGES = []
+I = {
+    'plus': '<path d="M12 5v14M5 12h14"/>',
+    'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    'wa': '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1.2-1.2 2 .8v1.6c-4.5.5-9-4-8.5-8.5h1.6l.8 2z"/>',
+    'call': '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    'wrench': '<path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 0-5-5l2.6 2.6-2 2-2.6-2.6"/>',
+}
+def ic(n, cls='ic'): return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{I[n]}</svg>'
+
+def ld(graph): return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False) + '</script>'
+def org_node():
+    return {'@type': 'Organization', '@id': ORG, 'name': NAME, 'url': SITE + '/', 'logo': SITE + '/assets/logo-ink.png', 'email': EMAIL,
+            'description': SUMMARY, 'areaServed': ['IN', 'Worldwide'], 'address': {'@type': 'PostalAddress', 'addressCountry': 'IN'},
+            'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'sales', 'email': EMAIL, 'telephone': PHONE_E164, 'availableLanguage': ['en', 'hi']},
+                             {'@type': 'ContactPoint', 'contactType': 'customer support', 'email': SUPPORT, 'telephone': PHONE_E164}],
+            'subOrganization': [{'@type': 'Organization', 'name': c['name'], 'url': c['url'] + '/', 'description': c['line'] + '. ' + c['about']} for c in CO],
+            'knowsAbout': sorted({s for c in CO for s in c['svcs']})}
+def page_node(path, title, desc, kind='WebPage'):
+    return {'@type': kind, '@id': SITE + path + '#page', 'url': SITE + path, 'name': title, 'description': desc, 'isPartOf': {'@id': SITE + '/#site'}, 'about': {'@id': ORG}, 'inLanguage': 'en-IN'}
+def crumbs_node(items):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(items)]}
+def faq_node(faq):
+    return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in faq]}
+
+def head(path, title, desc, graph, cls='', robots='index,follow,max-image-preview:large'):
+    assert len(title) <= 60, (title, len(title)); assert len(desc) <= 155, (desc, len(desc))
+    url = SITE + path
+    return f'''<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="{robots}">
+<meta name="theme-color" content="#f1f0ec">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og-image.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{SITE}/og-image.jpg">
+<link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap">
+<link rel="stylesheet" href="/assets/hub.css?v={V}">
+<link rel="stylesheet" href="/assets/chat.css?v={V}">
+<script>(function(d){{d.classList.add('js');try{{if(sessionStorage.getItem('ir'))d.classList.add('ir-in')}}catch(e){{}}setTimeout(function(){{if(!window.__tk)d.classList.remove('js','ir-in')}},3000)}})(document.documentElement)</script>
+{ld(graph)}
+<script src="/assets/tracking.js?v={V}" defer></script>
+<script src="{MOTION}" defer></script>
+<script src="/assets/hub.js?v={V}" defer></script>
+<script src="/assets/chat.js?v={V}" defer></script>
+</head>
+<body class="{cls}" data-persona="group">
+<a class="skip" href="#main">Skip to content</a>
+'''
+
+def header():
+    nav = ''.join(f'<a href="{c["url"]}" data-co="{c["key"]}"><i></i>{E(c["name"].replace("IVIA ", ""))}</a>' for c in CO)
+    menu_co = ''.join(f'<a class="mco" href="{c["url"]}" data-co="{c["key"]}"><i></i><span><b>{E(c["name"])}</b><small>{E(c["line"])}</small></span>{ic("arrow")}</a>' for c in CO)
+    return f'''<header class="hdr" id="hdr"><div class="hdr-in">
+<a class="brand" href="/" aria-label="{NAME} home"><img src="/assets/logo-ink.png" width="58" height="36" alt="IVIA"><span>Solutions</span></a>
+<nav class="hdr-nav" aria-label="Group companies">{nav}</nav>
+<span class="clock" aria-hidden="true"><b>--:--</b> India <i></i> UTC+5:30</span>
+<a class="btn sm dk hdr-cta" href="/connect">Talk to us {ic("plus")}</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-l">Menu</span><span class="mb-i" aria-hidden="true"><i></i><i></i></span></button>
+</div></header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu"><div class="menu-in">
+<nav class="menu-main" aria-label="Pages"><p class="mk">Pages</p><ul><li><a href="/">Home</a></li><li><a href="/about">About the group</a></li><li><a href="/connect">Contact</a></li></ul>
+<div class="menu-ct"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="https://wa.me/{WA}">WhatsApp {PHONE}</a></div></nav>
+<nav class="menu-cos" aria-label="Companies"><p class="mk">Our companies</p>{menu_co}</nav>
+</div></div>
+<div class="iris" aria-hidden="true"></div>
+'''
+
+def footer():
+    cols = ''.join(f'<div><p class="fh"><a href="{c["url"]}" data-co="{c["key"]}"><i></i>{E(c["name"])}</a></p><ul>' + ''.join(f'<li>{E(s)}</li>' for s in c['svcs'][:6]) + '</ul></div>' for c in CO)
+    word = ''.join(f'<span>{ch}</span>' for ch in 'IVIA')
+    return f'''<footer class="ft">
+<div class="wrap ft-grid">{cols}
+<div><p class="fh">Group</p><ul><li><a href="/about">About</a></li><li><a href="/connect">Contact</a></li><li><a href="/privacy-notice">Privacy</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="mailto:{SUPPORT}">{SUPPORT}</a></li><li><a href="https://wa.me/{WA}">WhatsApp {PHONE}</a></li></ul></div>
+</div>
+<div class="ft-word" aria-hidden="true">{word}</div>
+<div class="wrap ft-bot"><span>© {datetime.date.today().year} {NAME}. India, working worldwide.</span><span>Marketing · Studio · Technologies</span></div>
+</footer>
+</body></html>
+'''
+
+def write(path, html_, title, desc, sitemap=True):
+    rel = 'index.html' if path == '/' else path.strip('/') + '.html'
+    fp = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(fp), exist_ok=True)
+    open(fp, 'w').write(html_)
+    if sitemap: PAGES.append((path, title, desc))
+
+def phero(items, h1, answer):
+    cr = ' <span>/</span> '.join(f'<a href="{u}">{E(n)}</a>' if i < len(items) - 1 else f'<span aria-current="page">{E(n)}</span>' for i, (n, u) in enumerate(items))
+    return f'''<section class="phero"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>
+<h1 class="h1" data-words>{E(h1)}</h1><p class="answer" data-r>{E(answer)}</p></div></section>'''
+
+def faq_html(faq):
+    return ''.join(f'<details class="qa" data-r><summary><span>{E(q)}</span>{ic("plus")}</summary><div><p>{E(a)}</p></div></details>' for q, a in faq)
+
+def band():
+    return f'''<section class="band"><div class="wrap"><h2 class="h2" data-words>Tell us where you want to go</h2>
+<p data-r>One message reaches the whole group. We reply within a working day with the right people on the thread.</p>
+<div class="band-cta" data-r><a class="btn wh" href="/connect">Talk to us {ic("plus")}</a><a class="btn ghost-l" href="https://wa.me/{WA}">WhatsApp {PHONE}</a></div></div></section>'''
+
+def orbit():
+    nodes = ''.join(f'<g class="on" data-co="{c["key"]}"><line class="ol" x1="300" y1="300" x2="300" y2="300"/><circle class="od" r="11" cx="300" cy="300"/><text class="ot" x="300" y="300">{E(c["name"].replace("IVIA ", ""))}</text></g>' for c in CO)
+    rings = ''.join(f'<ellipse class="orb" cx="300" cy="300" rx="250" ry="88" transform="rotate({a} 300 300)"/>' for a in (-24, 36, 96))
+    return f'''<svg class="orbit" viewBox="0 0 600 600" aria-hidden="true">{rings}{nodes}
+<circle class="core" cx="300" cy="300" r="58"/><text class="core-t" x="300" y="306">IVIA</text></svg>'''
+
+def home():
+    path = '/'
+    title = 'IVIA Solutions | Marketing, Studio & Technologies'
+    desc = 'IVIA Solutions is three companies: IVIA Marketing for ads, SEO and GEO, IVIA Studio for websites and stores, IVIA Technologies for software and AI.'
+    doors = ''
+    for i, c in enumerate(CO):
+        sv = ''.join(f'<li>{E(s)}</li>' for s in c['svcs'])
+        doors += f'''<a class="door" href="{c["url"]}" data-co="{c["key"]}" data-r style="--d:{i * 0.1}s">
+<span class="d-n">0{i + 1}</span><span class="d-v">{E(c["verb"])}</span>
+<span class="d-body"><b class="d-name">{E(c["name"])}</b><span class="d-line">{E(c["line"])}</span><span class="d-about">{E(c["about"])}</span><ul class="d-svcs">{sv}</ul>
+<span class="d-go">Visit {E(c["url"].replace("https://", ""))} {ic("plus")}</span></span></a>'''
+    needs = ''.join(f'<li data-r><a href="{C[k]["url"]}" data-co="{k}"><span class="nd">{E(n)}</span><span class="nt"><i></i>{E(C[k]["name"])}</span>{ic("arrow")}</a></li>' for n, k in NEEDS)
+    tog = ''.join(f'<li data-r style="--d:{i * 0.12}s"><span class="tn">0{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(TOGETHER))
+    graph = [org_node(), {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': NAME, 'publisher': {'@id': ORG}, 'inLanguage': 'en-IN'},
+             page_node(path, title, desc), faq_node(FAQ)]
+    h = head(path, title, desc, graph, cls='home') + header() + f'''<main id="main">
+<section class="hero">{orbit()}
+<div class="wrap hero-in">
+<h1 class="h-xl" data-words>Grow, launch and scale with one group</h1>
+<p class="hero-sub" data-r>IVIA Solutions is three companies under one roof: IVIA Marketing runs ads, SEO and GEO, IVIA Studio builds websites and stores, IVIA Technologies engineers software and AI.</p>
+</div>
+<div class="wrap hero-bar"><a class="cue" href="#companies">[ Scroll to explore ]</a><a class="btn dk" href="/connect">Talk to us {ic("plus")}</a>
+<nav class="hero-soc" aria-label="Quick contact"><a href="https://wa.me/{WA}">WA</a><a href="mailto:{EMAIL}">Email</a><a href="tel:{PHONE_E164}">Call</a></nav></div></section>
+<section class="sec" id="companies"><div class="wrap">
+<div class="sec-head"><p class="kicker">The group</p><h2 class="h2" data-words>Three companies, one standard</h2><p class="muted" data-r>Each company does one kind of work, with its own specialists. Pick the door that matches what you need.</p></div>
+<div class="doors">{doors}</div></div></section>
+<section class="sec alt"><div class="wrap two">
+<div class="sticky"><p class="kicker">Find your team</p><h2 class="h2" data-words>Which company do I need?</h2><p class="muted" data-r>Match your goal to the company that does it every day. If it spans more than one, we bring them together.</p></div>
+<ol class="needs">{needs}</ol></div></section>
+<section class="sec"><div class="wrap">
+<div class="sec-head"><p class="kicker">How we work together</p><h2 class="h2" data-words>One plan across the group</h2></div>
+<div class="tog"><span class="tog-line" aria-hidden="true"><i></i></span><ol>{tog}</ol></div></div></section>
+<section class="sec alt"><div class="wrap two"><div><p class="kicker">FAQ</p><h2 class="h2" data-words>Questions people ask us</h2></div>
+<div class="qas">{faq_html(FAQ)}</div></div></section>
+{band()}
+</main>
+''' + footer()
+    write(path, h, title, desc)
+
+def about_page():
+    path = '/about'
+    title = 'About IVIA Solutions | Marketing, Studio & Tech'
+    desc = 'IVIA Solutions is an India-based group of three specialist companies for marketing, websites and stores, and software engineering.'
+    items = [('Home', '/'), ('About', path)]
+    cos = ''.join(f'''<article class="co" data-co="{c["key"]}" data-r><p class="co-v"><i></i>{E(c["verb"])}</p><h2 class="h3">{E(c["name"])}</h2><p class="co-l">{E(c["line"])}.</p><p>{E(c["about"])}</p>
+<ul class="d-svcs">{"".join(f"<li>{E(s)}</li>" for s in c["svcs"])}</ul><a class="link" href="{c["url"]}">{E(c["url"].replace("https://", ""))} {ic("arrow")}</a></article>''' for c in CO)
+    prin = [('Specialists, not generalists', 'Each company hires for one kind of work, so the person doing the job does it every day.'),
+            ('Plain words and real numbers', 'We explain the work without jargon and never invent results. Sample work is labelled as sample work.'),
+            ('You own what we build', 'Ad accounts, code, designs, data and cloud accounts stay in your name.'),
+            ('One contact across the group', 'When a project needs more than one company, you still deal with one person.')]
+    pr = ''.join(f'<li data-r><h3>{E(t)}</h3><p>{E(d)}</p></li>' for t, d in prin)
+    graph = [org_node(), page_node(path, title, desc, 'AboutPage'), crumbs_node(items)]
+    h = head(path, title, desc, graph) + header() + f'''<main id="main">
+{phero(items, 'About the IVIA group', SUMMARY)}
+<section class="sec"><div class="wrap"><div class="cos">{cos}</div></div></section>
+<section class="sec alt"><div class="wrap two"><div><p class="kicker">How we work</p><h2 class="h2" data-words>What every IVIA company holds to</h2></div><ul class="prin">{pr}</ul></div></section>
+{band()}
+</main>
+''' + footer()
+    write(path, h, title, desc)
+
+def contact_page():
+    path = '/connect'
+    title = 'Contact IVIA Solutions | Marketing, Studio & Tech'
+    desc = 'Contact the IVIA group by form, email or WhatsApp. Tell us what you need and we route you to IVIA Marketing, IVIA Studio or IVIA Technologies.'
+    items = [('Home', '/'), ('Contact', path)]
+    opts = ''.join(f'<option>{E(c["name"])}: {E(c["line"].lower())}</option>' for c in CO)
+    graph = [org_node(), page_node(path, title, desc, 'ContactPage'), crumbs_node(items)]
+    h = head(path, title, desc, graph) + header() + f'''<main id="main">
+{phero(items, 'Talk to the IVIA group', 'Send one message and we route it to the right company. Email, WhatsApp or the form below all reach the same team.')}
+<section class="sec"><div class="wrap two contact">
+<div class="ways" data-r>
+<a href="mailto:{EMAIL}">{ic('mail')}<span><small>New work</small><b>{EMAIL}</b></span></a>
+<a href="https://wa.me/{WA}?text=Hi%20IVIA%2C%20I%20would%20like%20to%20talk%20about%20a%20project.">{ic('wa')}<span><small>WhatsApp</small><b>{PHONE}</b></span></a>
+<a href="tel:{PHONE_E164}">{ic('call')}<span><small>Call</small><b>{PHONE}</b></span></a>
+<a href="mailto:{SUPPORT}">{ic('wrench')}<span><small>Existing clients and privacy requests</small><b>{SUPPORT}</b></span></a>
+<p class="muted">Based in India, working with clients in India and worldwide.</p></div>
+<form class="form" id="lead" data-r novalidate>
+<div class="f2"><label>Your name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label></div>
+<div class="f2"><label>Company or brand<input name="brand" autocomplete="organization"></label><label>Phone or WhatsApp (optional)<input name="phone" type="tel" autocomplete="tel"></label></div>
+<label>What do you need?<select name="service"><option value="">Choose (optional)</option>{opts}<option>Not sure yet</option></select></label>
+<label>Tell us a little more<textarea name="message" rows="5" required placeholder="Your goal, your website or store, and your timing"></textarea></label>
+<div class="f-row"><button class="btn dk" type="submit">Send message {ic('plus')}</button><p class="f-msg" role="status" aria-live="polite"></p></div>
+<p class="fine">We use your details only to reply. See our <a href="/privacy-notice">privacy notice</a>.</p>
+</form></div></section>
+</main>
+''' + footer()
+    write(path, h, title, desc)
+
+def privacy_page():
+    path = '/privacy-notice'
+    title = 'Privacy Notice | IVIA Solutions'
+    desc = 'How IVIA Solutions collects, uses and protects personal data from www.iviasolutions.in, the chat assistant and the contact form.'
+    items = [('Home', '/'), ('Privacy', path)]
+    secs = [
+        ('Who we are', f'{NAME} (www.iviasolutions.in) is the group site for IVIA Marketing, IVIA Studio and IVIA Technologies. Each company website has its own privacy notice. For any privacy question or request, email {SUPPORT}.'),
+        ('What we collect', 'Details you send us through the contact form, the chat assistant, email or WhatsApp, such as your name, email, phone number, company and message. We also collect usage data through analytics tools: pages viewed, device, approximate location and how you arrived.'),
+        ('Analytics and advertising tools', 'This site uses Google Analytics 4, Microsoft Clarity and the Meta Pixel to understand visits and measure enquiries. These tools set cookies or similar identifiers. You can block them in your browser settings or with a content blocker.'),
+        ('The chat assistant', 'The assistant first answers from a knowledge base in your browser. Questions it cannot answer may be sent, with the page you are on, to an AI model through our server so it can reply. Do not share sensitive personal data in the chat. If you ask us to contact you, your details and the conversation are sent to our team.'),
+        ('How we use your data', 'To reply to you, pass your enquiry to the right IVIA company, prepare proposals, improve this website and keep it secure. We do not sell personal data.'),
+        ('How long we keep it', 'Enquiries are kept for as long as needed to respond and for a reasonable period after, unless you become a client, in which case contract and legal retention rules apply.'),
+        ('Your rights', f'Depending on where you live, including under India\'s Digital Personal Data Protection Act and the EU GDPR, you can ask to access, correct or delete your personal data, or withdraw consent. Email {SUPPORT} and we will respond.'),
+        ('Changes', 'We will update this page when our practices change. The date below shows the last update.'),
+    ]
+    body = ''.join(f'<h2>{E(h_)}</h2><p>{E(t)}</p>' for h_, t in secs) + f'<p class="muted">Last updated {datetime.date.today().strftime("%-d %B %Y")}.</p>'
+    graph = [org_node(), page_node(path, title, desc), crumbs_node(items)]
+    h = head(path, title, desc, graph) + header() + f'''<main id="main">
+{phero(items, 'Privacy notice', 'What we collect on this website, why, and how to ask us to change or delete it.')}
+<section class="sec"><div class="wrap"><article class="prose" data-r>{body}</article></div></section>
+</main>
+''' + footer()
+    write(path, h, title, desc)
+
+HUB_PATHS = ['/', '/index.html', '/about', '/about.html', '/connect', '/connect.html', '/privacy-notice', '/privacy-notice.html', '/404.html']
+
+def not_found():
+    # unknown path: almost always an old Solutions URL, so send it to the same path on marketing
+    title, desc = 'Page not found | IVIA Solutions', 'This page does not exist on www.iviasolutions.in. Old marketing pages moved to marketing.iviasolutions.in.'
+    h = head('/404.html', title, desc, [org_node()], robots='noindex') + f'''<script>(function(){{var p=location.pathname,k={json.dumps(HUB_PATHS)};if(k.indexOf(p)<0)location.replace("{MKT}"+p+location.search+location.hash)}})()</script>
+''' + header() + f'''<main id="main">
+{phero([('Home', '/'), ('Not found', '/404.html')], 'Page not found', 'Old IVIA marketing pages now live at marketing.iviasolutions.in. You are being taken there; if nothing happens, use the links below.')}
+<section class="sec"><div class="wrap"><p class="cta-row"><a class="btn dk" href="{MKT}/">IVIA Marketing {ic("plus")}</a> <a class="btn ghost" href="/">Group home</a></p></div></section>
+</main>
+''' + footer()
+    write('/404', h, title, desc, sitemap=False)
+
+def stubs():
+    # every page of the old Solutions site redirects to the same path on marketing (query and hash kept)
+    src = os.path.expanduser('~/Downloads/iviasolutions-site')
+    files = subprocess.run(['git', 'ls-files', '*.html'], cwd=src, capture_output=True, text=True, check=True).stdout.split()
+    n = 0
+    for f in files:
+        if f in ('index.html', '404.html'): continue
+        clean = '/' + (f[:-len('index.html')] if f.endswith('/index.html') else f[:-5])
+        t = MKT + clean
+        out = os.path.join(ROOT, f); os.makedirs(os.path.dirname(out), exist_ok=True)
+        open(out, 'w').write(f'''<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>Moved to IVIA Marketing</title>
+<link rel="canonical" href="{t}"><meta http-equiv="refresh" content="0; url={t}">
+<script>location.replace("{t}"+location.search+location.hash)</script></head>
+<body><p>This page moved to <a href="{t}">{t}</a>.</p></body></html>
+''')
+        n += 1
+    return n
+
+def seo_files():
+    today = datetime.date.today().isoformat()
+    urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>' for p, _, _ in PAGES)
+    open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+    lines = [f'# {NAME}', '', f'> {SUMMARY}', '', f'Contact: {EMAIL} (enquiries), {SUPPORT} (existing clients), WhatsApp {PHONE}.', '', '## Companies', '']
+    lines += [f'- [{c["name"]}]({c["url"]}/): {c["line"]}. {c["about"]}' for c in CO]
+    lines += ['', '## Pages', '']
+    lines += [f'- [{t.split(" | ")[0]}]({SITE}{p}): {d}' for p, t, d in PAGES]
+    open(os.path.join(ROOT, 'llms.txt'), 'w').write('\n'.join(lines) + '\n')
+    open(os.path.join(ROOT, INDEXNOW + '.txt'), 'w').write(INDEXNOW)
+    open(os.path.join(ROOT, 'CNAME'), 'w').write('www.iviasolutions.in\n')
+    open(os.path.join(ROOT, '.nojekyll'), 'w').write('')
+
+def chat_kb():
+    ent = []
+    def add(id, title, k, q, a, chips=(), link='', lt=''):
+        e = {'id': id, 'title': title, 'k': k, 'q': list(q), 'a': a, 'chips': list(chips)}
+        if link: e['link'], e['lt'] = link, lt or 'Open page'
+        ent.append(e)
+    add('about', 'About IVIA Solutions', 'about who are you what do you do ivia solutions group companies',
+        ['what do you do', 'who are you', 'what is ivia solutions'],
+        SUMMARY + ' See [about the group](/about).', ['Which company do I need?', 'IVIA Marketing', 'IVIA Studio', 'IVIA Technologies'], '/about', 'About')
+    for c in CO:
+        add('co_' + c['key'], c['name'], (c['name'] + ' ' + c['line'] + ' ' + ' '.join(c['svcs'])).lower(),
+            [c['name'].lower(), 'what is ' + c['name'].lower()] + [s.lower() for s in c['svcs'][:4]],
+            f"**{c['name']}**: {c['line'].lower()}. {c['about']}\nVisit [{c['url'].replace('https://', '')}]({c['url']}).",
+            ['Which company do I need?', 'lead:Talk to the team'], c['url'], 'Visit ' + c['name'])
+    add('which', 'Which company', 'which company need choose who should i talk route help ads website app software',
+        ['which company do i need', 'who should i talk to'],
+        'For ads, SEO, GEO and tracking: **IVIA Marketing**. For a website, store, app or chatbot: **IVIA Studio**. For custom software, AI agents, cloud, data or security: **IVIA Technologies**. Tell me what you want to do and I will point you to the right one.',
+        ['IVIA Marketing', 'IVIA Studio', 'IVIA Technologies', 'lead:Talk to the team'])
+    add('pricing', 'Pricing', 'pricing cost price quote budget how much rates fees',
+        ['how much does it cost', 'pricing'],
+        'Each company quotes after a short call, because cost depends on scope. Marketing usually works on a monthly retainer, Studio on fixed project prices, and Technologies as a fixed-scope project or a dedicated monthly team. Share your goal and we will reply with a first idea of scope.',
+        ['lead:Get a quote'], '/connect', 'Contact')
+    add('contact', 'Contact', 'contact email phone whatsapp call reach talk human team',
+        ['how do i contact you', 'phone number', 'email'],
+        f'Email **{EMAIL}** for new work, **{SUPPORT}** if you are an existing client, or WhatsApp/call **{PHONE}**. Or use the [contact form](/connect).',
+        ['lead:Leave my details', 'wa:Chat on WhatsApp'], '/connect', 'Contact')
+    add('moved', 'Old pages', 'old pages moved marketing site ivia solutions services meta ads google ads amazon seo blog case studies',
+        ['where did the marketing pages go', 'meta ads', 'google ads', 'amazon ads', 'seo'],
+        f'The marketing services and guides moved to **IVIA Marketing** at [marketing.iviasolutions.in]({MKT}). Old links redirect there automatically.',
+        ['IVIA Marketing', 'lead:Talk to the team'], MKT, 'IVIA Marketing')
+    add('location', 'Location', 'where located based india office city country remote worldwide',
+        ['where are you based', 'do you work with international clients'],
+        'We are based in India and work remotely with clients in India and worldwide.', ['Which company do I need?'])
+    add('together', 'Working together', 'together both ads and website one team combined package',
+        ['can you do ads and website together', 'one team for everything'],
+        'Yes. IVIA Studio builds the site or store and IVIA Marketing runs the campaigns and tracking, under one plan with one point of contact. IVIA Technologies joins when you need custom software or AI.',
+        ['lead:Talk to the team'])
+    kb = {'v': 1, 'stop': ['the', 'a', 'an', 'is', 'are', 'do', 'does', 'you', 'your', 'i', 'me', 'my', 'we', 'to', 'of', 'for', 'and', 'or', 'in', 'on', 'with', 'can', 'what', 'how', 'it'],
+          'syn': {'ads': 'ads marketing', 'advertising': 'ads marketing', 'website': 'website studio', 'site': 'website studio', 'store': 'store studio shopify',
+                  'app': 'app', 'software': 'software technologies', 'ai': 'ai technologies', 'price': 'pricing', 'cost': 'pricing', 'quote': 'pricing', 'kitna': 'pricing'},
+          'entries': ent,
+          'start': {'default': ['Which company do I need?', 'What is IVIA Solutions?', 'How much does it cost?']},
+          'fallback': {'group': 'I am not sure about that one. I can tell you what each IVIA company does, help you pick the right one, or pass your question to the team.',
+                       'ivia': 'I am not sure about that one. Ask me about the IVIA companies, or talk to the team on WhatsApp.'},
+          'svcNames': {}}
+    open(os.path.join(ROOT, 'assets', 'chat-kb.js'), 'w').write('/* IVIA Solutions group chat KB. Generated by build/build.py. */\nwindow.IVIA_KB = ' + json.dumps(kb, ensure_ascii=False) + ';\n')
+
+if __name__ == '__main__':
+    home(); about_page(); contact_page(); privacy_page(); not_found()
+    n = stubs(); seo_files(); chat_kb()
+    print(len(PAGES), 'pages,', n, 'redirect stubs')
