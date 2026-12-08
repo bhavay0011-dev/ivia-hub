@@ -3,7 +3,7 @@ Generates every page, redirect stubs for the old Solutions URLs, sitemap.xml, ro
 import os, re, json, html, datetime, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 5  # bump on every CSS/JS change (cache-busting)
+V = 6  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'

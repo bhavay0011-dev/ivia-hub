@@ -108,7 +108,7 @@
         var X = 300 + x * Math.cos(r) - y * Math.sin(r), Y = 300 + x * Math.sin(r) + y * Math.cos(r);
         $('.od', g).setAttribute('cx', X.toFixed(1)); $('.od', g).setAttribute('cy', Y.toFixed(1));
         $('.ol', g).setAttribute('x2', X.toFixed(1)); $('.ol', g).setAttribute('y2', Y.toFixed(1));
-        var tx = $('.ot', g); tx.setAttribute('x', (X + 18).toFixed(1)); tx.setAttribute('y', (Y + 4).toFixed(1));
+        var tx = $('.ot', g), L = X > 360; tx.setAttribute('text-anchor', L ? 'end' : 'start'); tx.setAttribute('x', (L ? X - 18 : X + 18).toFixed(1)); tx.setAttribute('y', (Y + 4).toFixed(1));
       });
     };
     place(0);
