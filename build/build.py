@@ -3,12 +3,12 @@ Generates every page, redirect stubs for the old Solutions URLs, sitemap.xml, ro
 import os, re, json, html, datetime, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 2  # bump on every CSS/JS change (cache-busting)
+V = 3  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'
 EMAIL, SUPPORT = 'connect@iviasolutions.in', 'support@iviasolutions.in'
-PHONE, PHONE_E164, WA = '+91 86070 70505', '+918607070505', '918607070505'
+PHONE, PHONE_E164, WA = '+91 86 07 07 05 05', '+918607070505', '918607070505'
 MOTION = 'https://cdn.jsdelivr.net/npm/motion@15.0.1/dist/motion.js'
 INDEXNOW = '003766d8b3ae4c6ff58a90e2e03188e4'
 ORG = SITE + '/#org'
@@ -140,7 +140,7 @@ def header():
 <div class="iris" aria-hidden="true"></div>
 '''
 
-IVG = '<!--ivg--><details class="ivg"><summary><span class="ivg-d" aria-hidden="true"></span>IVIA group<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></summary><div class="ivg-m" role="navigation" aria-label="IVIA group websites"><a href="https://www.iviasolutions.in/" aria-current="true">IVIA Solutions<small>The group (you are here)</small></a><a href="https://marketing.iviasolutions.in/">IVIA Marketing<small>Ads, SEO and growth</small></a><a href="https://studio.iviasolutions.in/">IVIA Studio<small>Websites, apps and stores</small></a><a href="https://tech.iviasolutions.in/">IVIA Technologies<small>AI, software, cloud and data</small></a></div></details><!--/ivg-->'
+IVG = '<!--ivg--><details class="ivg"><summary><span class="ivg-d" aria-hidden="true"></span>IVIA group <small style="opacity:.8;font-weight:500">· 4 sites</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></summary><div class="ivg-m" role="navigation" aria-label="IVIA group websites"><a href="https://www.iviasolutions.in/" aria-current="true">IVIA Solutions<small>The group (you are here)</small></a><a href="https://marketing.iviasolutions.in/">IVIA Marketing<small>Ads, SEO and growth</small></a><a href="https://studio.iviasolutions.in/">IVIA Studio<small>Websites, apps and stores</small></a><a href="https://tech.iviasolutions.in/">IVIA Technologies<small>AI, software, cloud and data</small></a></div></details><!--/ivg-->'
 def footer():
     cols = ''.join(f'<div><p class="fh"><a href="{c["url"]}" data-co="{c["key"]}"><i></i>{E(c["name"])}</a></p><ul>' + ''.join(f'<li>{E(s)}</li>' for s in c['svcs'][:6]) + '</ul></div>' for c in CO)
     word = ''.join(f'<span>{ch}</span>' for ch in 'IVIA')
@@ -202,7 +202,7 @@ def home():
 <p class="hero-sub" data-r>IVIA Solutions is three companies under one roof: IVIA Marketing runs ads, SEO and GEO, IVIA Studio builds websites and stores, IVIA Technologies engineers software and AI.</p>
 </div>
 <div class="wrap hero-bar"><a class="cue" href="#companies">[ Scroll to explore ]</a><a class="btn dk" href="/connect">Talk to us {ic("plus")}</a>
-<nav class="hero-soc" aria-label="Quick contact"><a href="https://wa.me/{WA}">WA</a><a href="mailto:{EMAIL}">Email</a><a href="tel:{PHONE_E164}">Call</a></nav></div></section>
+<nav class="hero-soc" aria-label="Quick contact"><a href="mailto:{EMAIL}">Email</a><a href="https://wa.me/{WA}">WhatsApp</a></nav></div></section>
 <section class="sec" id="companies"><div class="wrap">
 <div class="sec-head"><p class="kicker">The group</p><h2 class="h2" data-words>Three companies, one standard</h2><p class="muted" data-r>Each company does one kind of work, with its own specialists. Pick the door that matches what you need.</p></div>
 <div class="doors">{doors}</div></div></section>
@@ -254,7 +254,6 @@ def contact_page():
 <div class="ways" data-r>
 <a href="mailto:{EMAIL}">{ic('mail')}<span><small>New work</small><b>{EMAIL}</b></span></a>
 <a href="https://wa.me/{WA}?text=Hi%20IVIA%2C%20I%20would%20like%20to%20talk%20about%20a%20project.">{ic('wa')}<span><small>WhatsApp</small><b>{PHONE}</b></span></a>
-<a href="tel:{PHONE_E164}">{ic('call')}<span><small>Call</small><b>{PHONE}</b></span></a>
 <a href="mailto:{SUPPORT}">{ic('wrench')}<span><small>Existing clients and privacy requests</small><b>{SUPPORT}</b></span></a>
 <p class="muted">Based in India, working with clients in India and worldwide.</p></div>
 <form class="form" id="lead" data-r novalidate>
@@ -375,7 +374,7 @@ def chat_kb():
         ['can you do ads and website together', 'one team for everything'],
         'Yes. IVIA Studio builds the site or store and IVIA Marketing runs the campaigns and tracking, under one plan with one point of contact. IVIA Technologies joins when you need custom software or AI.',
         ['lead:Talk to the team'])
-    kb = {'v': 1, 'stop': ['the', 'a', 'an', 'is', 'are', 'do', 'does', 'you', 'your', 'i', 'me', 'my', 'we', 'to', 'of', 'for', 'and', 'or', 'in', 'on', 'with', 'can', 'what', 'how', 'it'],
+    kb = {'v': 1, 'stop': ' '.join(['the', 'a', 'an', 'is', 'are', 'do', 'does', 'you', 'your', 'i', 'me', 'my', 'we', 'to', 'of', 'for', 'and', 'or', 'in', 'on', 'with', 'can', 'what', 'how', 'it']),  # chat.js splits a string
           'syn': {'ads': 'ads marketing', 'advertising': 'ads marketing', 'website': 'website studio', 'site': 'website studio', 'store': 'store studio shopify',
                   'app': 'app', 'software': 'software technologies', 'ai': 'ai technologies', 'price': 'pricing', 'cost': 'pricing', 'quote': 'pricing', 'kitna': 'pricing'},
           'entries': ent,
