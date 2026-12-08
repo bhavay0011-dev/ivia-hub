@@ -3,7 +3,7 @@ Generates every page, redirect stubs for the old Solutions URLs, sitemap.xml, ro
 import os, re, json, html, datetime, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 3  # bump on every CSS/JS change (cache-busting)
+V = 5  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'
@@ -140,7 +140,7 @@ def header():
 <div class="iris" aria-hidden="true"></div>
 '''
 
-IVG = '<!--ivg--><details class="ivg"><summary><span class="ivg-d" aria-hidden="true"></span>IVIA group <small style="opacity:.8;font-weight:500">· 4 sites</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></summary><div class="ivg-m" role="navigation" aria-label="IVIA group websites"><a href="https://www.iviasolutions.in/" aria-current="true">IVIA Solutions<small>The group (you are here)</small></a><a href="https://marketing.iviasolutions.in/">IVIA Marketing<small>Ads, SEO and growth</small></a><a href="https://studio.iviasolutions.in/">IVIA Studio<small>Websites, apps and stores</small></a><a href="https://tech.iviasolutions.in/">IVIA Technologies<small>AI, software, cloud and data</small></a></div></details><!--/ivg-->'
+IVG = '<!--ivg--><details class="ivg"><summary><span class="ivg-d" aria-hidden="true"></span>IVIA group <small style="opacity:.8;font-weight:500">· 3 sites</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></summary><div class="ivg-m" role="navigation" aria-label="IVIA group websites"><a class="ivg-h" href="https://www.iviasolutions.in/" aria-current="true"><small>Parent company</small>IVIA Solutions<small>One group, three companies (you are here)</small></a><p class="ivg-l">Our companies</p><a href="https://marketing.iviasolutions.in/">IVIA Marketing<small>Ads, SEO and growth</small></a><a href="https://studio.iviasolutions.in/">IVIA Studio<small>Websites, apps and stores</small></a><a href="https://tech.iviasolutions.in/">IVIA Technologies<small>AI, software, cloud and data</small></a></div></details><!--/ivg-->'
 def footer():
     cols = ''.join(f'<div><p class="fh"><a href="{c["url"]}" data-co="{c["key"]}"><i></i>{E(c["name"])}</a></p><ul>' + ''.join(f'<li>{E(s)}</li>' for s in c['svcs'][:6]) + '</ul></div>' for c in CO)
     word = ''.join(f'<span>{ch}</span>' for ch in 'IVIA')
