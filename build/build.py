@@ -3,7 +3,7 @@ Generates every page, redirect stubs for the old Solutions URLs, sitemap.xml, ro
 import os, re, json, html, datetime, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 6  # bump on every CSS/JS change (cache-busting)
+V = 8  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'
@@ -176,8 +176,8 @@ def band():
 
 def orbit():
     nodes = ''.join(f'<g class="on" data-co="{c["key"]}"><line class="ol" x1="300" y1="300" x2="300" y2="300"/><circle class="od" r="11" cx="300" cy="300"/><text class="ot" x="300" y="300">{E(c["name"].replace("IVIA ", ""))}</text></g>' for c in CO)
-    rings = ''.join(f'<ellipse class="orb" cx="300" cy="300" rx="250" ry="88" transform="rotate({a} 300 300)"/>' for a in (-24, 36, 96))
-    return f'''<svg class="orbit" viewBox="0 0 600 600" aria-hidden="true">{rings}{nodes}
+    rings = ''.join(f'<ellipse class="orb" pathLength="1" style="--i:{i}" cx="300" cy="300" rx="250" ry="88" transform="rotate({a} 300 300)"/>' for i, a in enumerate((-24, 36, 96)))
+    return f'''<svg class="orbit" viewBox="-110 0 820 600" aria-hidden="true">{rings}{nodes}
 <circle class="core" cx="300" cy="300" r="58"/><text class="core-t" x="300" y="306">IVIA</text></svg>'''
 
 def home():
@@ -199,7 +199,7 @@ def home():
 <section class="hero">{orbit()}
 <div class="wrap hero-in">
 <h1 class="h-xl" data-words>Grow, launch and scale with one group</h1>
-<p class="hero-sub" data-r>IVIA Solutions is three companies under one roof: IVIA Marketing runs ads, SEO and GEO, IVIA Studio builds websites and stores, IVIA Technologies engineers software and AI.</p>
+<p class="hero-sub">IVIA Solutions is three companies under one roof: IVIA Marketing runs ads, SEO and GEO, IVIA Studio builds websites and stores, IVIA Technologies engineers software and AI.</p>
 </div>
 <div class="wrap hero-bar"><a class="cue" href="#companies">[ Scroll to explore ]</a><a class="btn dk" href="/connect">Talk to us {ic("plus")}</a>
 <nav class="hero-soc" aria-label="Quick contact"><a href="mailto:{EMAIL}">Email</a><a href="https://wa.me/{WA}">WhatsApp</a></nav></div></section>

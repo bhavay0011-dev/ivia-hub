@@ -25,7 +25,7 @@
     var seen = null;
     var play = function (h) {
       var inner = $$('.w > span', h);
-      if (M && M.animate) M.animate(inner, { y: ['105%', '0%'] }, { duration: 1.1, delay: M.stagger(0.07, { startDelay: h.tagName === 'H1' ? 0.2 : 0 }), ease: [0.76, 0, 0.24, 1] });
+      if (M && M.animate) M.animate(inner, { y: ['105%', '0%'] }, { duration: 1.1, delay: M.stagger(0.07, { startDelay: h.tagName === 'H1' ? (h.closest('.hero') ? 1.9 : 0.2) : 0 }), ease: [0.76, 0, 0.24, 1] });
       else inner.forEach(function (s, i) { s.style.transition = 'transform 1.1s cubic-bezier(.76,0,.24,1) ' + (i * 0.07) + 's'; s.style.transform = 'none'; });
     };
     if (!calm && 'IntersectionObserver' in W) seen = new IntersectionObserver(function (es) {
@@ -108,7 +108,7 @@
         var X = 300 + x * Math.cos(r) - y * Math.sin(r), Y = 300 + x * Math.sin(r) + y * Math.cos(r);
         $('.od', g).setAttribute('cx', X.toFixed(1)); $('.od', g).setAttribute('cy', Y.toFixed(1));
         $('.ol', g).setAttribute('x2', X.toFixed(1)); $('.ol', g).setAttribute('y2', Y.toFixed(1));
-        var tx = $('.ot', g), L = X > 360; tx.setAttribute('text-anchor', L ? 'end' : 'start'); tx.setAttribute('x', (L ? X - 18 : X + 18).toFixed(1)); tx.setAttribute('y', (Y + 4).toFixed(1));
+        var tx = $('.ot', g), dx = X - 300, dy = Y - 300, side = Math.abs(dx) > Math.abs(dy) * 0.6; tx.setAttribute('text-anchor', side ? (dx > 0 ? 'start' : 'end') : 'middle'); tx.setAttribute('x', (side ? X + (dx > 0 ? 18 : -18) : X).toFixed(1)); tx.setAttribute('y', (side ? Y + 4 : dy > 0 ? Y + 30 : Y - 20).toFixed(1));
       });
     };
     place(0);
@@ -121,7 +121,7 @@
       el.addEventListener('blur', function () { g.classList.remove('hot'); });
     });
     if (calm) return;
-    var speed = lite ? 0.00006 : 0.0001, t = 0, prev = 0, run = true, vis = true;
+    var speed = lite ? 0.000085 : 0.00014, t = 0, prev = 0, run = true, vis = true;
     var loop = function (now) {
       if (!run) return;
       if (prev) t += (now - prev) * speed * (svg.matches(':hover') ? 0.3 : 1);
