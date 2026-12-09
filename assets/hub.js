@@ -112,6 +112,20 @@
       });
     };
     place(0);
+    /* desktop: fit the diagram into the larger free box (right of the headline's longest line, or above it), so it never crosses text */
+    var hero = svg.parentNode, h1 = $('h1', hero), sub = $('.hero-sub', hero), bar = $('.hero-bar', hero), hdr = $('header');
+    var fit = function () {
+      if (innerWidth < 900) { svg.removeAttribute('style'); $$('.ot', svg).forEach(function (t) { t.style.fontSize = ''; }); return; }
+      svg.style.position = 'absolute'; svg.style.minHeight = '0'; svg.style.margin = '0';
+      var H = hero.getBoundingClientRect(), top = (hdr ? hdr.getBoundingClientRect().bottom : 90) - H.top + 8, rgt = 0, rg = document.createRange();
+      rg.selectNodeContents(h1); [].forEach.call(rg.getClientRects(), function (r) { if (r.width) rgt = Math.max(rgt, r.right); });
+      var hT = h1.getBoundingClientRect().top - H.top, lo = Math.min(sub.getBoundingClientRect().top, bar.getBoundingClientRect().top) - H.top - 16;
+      var A = { l: rgt - H.left + 24, t: top, w: H.width - (rgt - H.left) - 48, h: lo - top }, B = { l: 0, t: top, w: H.width, h: hT - 16 - top };
+      var sc = function (b) { return b.w > 0 && b.h > 0 ? Math.min(b.w / 820, b.h / 600) : 0; }, b = sc(A) >= sc(B) ? A : B;
+      svg.style.left = b.l + 'px'; svg.style.top = b.t + 'px'; svg.style.width = b.w + 'px'; svg.style.height = Math.max(b.h, 0) + 'px';
+      var k = sc(b); $$('.ot', svg).forEach(function (t) { t.style.fontSize = k ? Math.min(24, 12 / k).toFixed(1) + 'px' : ''; });
+    };
+    fit(); addEventListener('resize', fit); addEventListener('load', fit); if (document.fonts) document.fonts.ready.then(fit);
     $$('[data-co]').forEach(function (el) {
       if (el.closest('.orbit')) return;
       var g = $('.on[data-co=' + el.getAttribute('data-co') + ']', svg); if (!g) return;
