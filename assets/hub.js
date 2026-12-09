@@ -6,7 +6,7 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || D).querySelectorAll(s)); };
   var safe = function (f) { try { f(); } catch (e) { if (W.console) console.warn('[hub]', e); } };
   var calm = W.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lite = W.matchMedia('(hover: none)').matches || W.innerWidth < 900;
+  var lite = W.innerWidth < 900;
 
   /* ---------- reveals */
   safe(function () {

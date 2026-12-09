@@ -317,3 +317,6 @@ p.muted{margin-top:20px;max-width:46ch}
 @media (prefers-reduced-motion:reduce){.orb{stroke-dashoffset:0;animation:none}.orbit .core,.orbit .core-t,.orbit .on,.hero-sub{animation:none}}
 /* end hero intro */
 @media (max-width:900px){.on .ot{font-size:21px}.core-t{font-size:26px}}
+
+/* keep the hero's bottom row clear of the fixed group pill (left) and chat button (right) at every desktop width */
+@media (min-width:900px){.hero-bar{padding-left:230px;padding-right:100px}}
