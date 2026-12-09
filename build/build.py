@@ -3,7 +3,7 @@ Generates every page, redirect stubs for the old Solutions URLs, sitemap.xml, ro
 import os, re, json, html, datetime, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 8  # bump on every CSS/JS change (cache-busting)
+V = 9  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'
@@ -128,7 +128,6 @@ def header():
     return f'''<header class="hdr" id="hdr"><div class="hdr-in">
 <a class="brand" href="/" aria-label="{NAME} home"><img src="/assets/logo-ink.png" width="58" height="36" alt="IVIA"><span>Solutions</span></a>
 <nav class="hdr-nav" aria-label="Group companies">{nav}</nav>
-<span class="clock" aria-hidden="true"><b>--:--</b> India <i></i> UTC+5:30</span>
 <a class="btn sm dk hdr-cta" href="/connect">Talk to us {ic("plus")}</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-l">Menu</span><span class="mb-i" aria-hidden="true"><i></i><i></i></span></button>
 </div></header>
