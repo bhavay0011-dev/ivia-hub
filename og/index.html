@@ -105,6 +105,7 @@ const CAPS = [
     ['Post a new rate', 'POST', '/fx/rates', { base: 'INR', quote: 'USD', rate: '0.0119', asOf: d(0), source: 'RBI' }]] },
   { id: '#22', name: 'Catalog quality and enrichment', what: 'Checks every product per channel and locale, ranks the blocked ones by sales at risk, and holds AI suggestions for a person to approve.', presets: [
     ['Validate Kuwait, Arabic', 'POST', '/catalog/validate', { channel: 'kw-store', locale: 'ar' }], ['Work queue', 'GET', '/catalog/work-queue?channel=kw-store&locale=ar'],
+    ['AI suggests the Arabic name', 'POST', '/catalog/suggestions', { productId: 'KURTA', field: 'name', locale: 'ar', value: 'كرتة نيلية {{rand}}', evidence: 'Supplier sheet p.1: "كرتة نيلية"' }],
     ['Open reviews', 'GET', '/catalog/review'], ['Approve the first review', 'POST', '/catalog/review/{{id}}', { approve: true }]] },
   { id: '#16', name: 'Failed-search recovery', what: 'Ranks zero-result demand, flags repeated gaps for buying, and moves synonyms through propose, review and publish.', presets: [
     ['Search gaps', 'GET', '/search-gaps'], ['Propose trainers = sneakers', 'POST', '/synonym-proposals', { from: 'trainers', to: 'sneakers', locale: 'en-IN' }],
