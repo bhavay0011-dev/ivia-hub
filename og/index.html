@@ -66,7 +66,7 @@ footer{border-top:1px solid var(--ln);padding:24px;color:var(--mu);font-size:13p
   <section class="intro">
     <div>
       <h2>Every capability, one API</h2>
-      <p>Multi-currency first: prices, costs and profit stay in their own currency and convert only at dated, sourced rates. Pick a capability, run a sample request, or edit the path and body. The demo key opens a sample store that sells in INR, AED, USD, KWD and JPY. What you change in the price book, data reliability, identity, consent, follow-up and promotion studies is saved in a database; the other capabilities go back to their sample data when the server restarts.</p>
+      <p>Multi-currency first: prices, costs and profit stay in their own currency and convert only at dated, sourced rates. Pick a capability, run a sample request, or edit the path and body. The demo key opens a sample store that sells in INR, AED, USD, KWD and JPY. What you change is saved in a database, except in ad profitability, order routing and overselling prevention, which go back to their sample data when the server restarts.</p>
     </div>
     <div class="key"><label for="key">API key</label><input id="key" value="ivia-demo" autocomplete="off" spellcheck="false"></div>
   </section>
@@ -129,6 +129,7 @@ const CAPS = [
     ['Preference centre', 'GET', '/preferences?phone=%2B919800000001&region=IN&brand=ivia-demo'],
     ['Record an opt-out', 'POST', '/preference-events', { id: 'pc-1', subject: { phone: '+919800000001', region: 'IN' }, brand: 'ivia-demo', channel: 'whatsapp', purpose: 'marketing', decision: 'withdraw', effectiveAt: new Date().toISOString(), source: 'preference_centre' }]] },
   { id: '#11', name: 'Identity reconciliation', what: 'Links profiles by verified identifiers, sends risky merges to a person, and masks contact values for people without the contact permission.', presets: [
+    ['Add a WhatsApp profile with the same phone', 'POST', '/identity/profiles', { source: 'whatsapp', sourceId: 'wa-{{rand}}', observedAt: new Date().toISOString(), identifiers: [{ type: 'phone', value: '+919800000001', strength: 'verified' }] }],
     ['Open reviews', 'GET', '/identity/reviews'], ['Merge the first review', 'POST', '/identity/review/{{id}}/resolve', { decision: 'merge', evidence: 'Same phone and delivery address' }],
     ['Look up by phone', 'GET', '/identity/lookup?type=phone&value=9800000001&region=IN']] },
   { id: '#4', name: 'Voice and WhatsApp follow-up profitability', what: 'Randomised holdout journeys: every message is costed, consent is checked at send time, and the report shows net profit per assigned customer against control.', presets: [
@@ -145,7 +146,7 @@ const remember = (v) => {
   const walk = (x) => { if (!x || typeof x !== 'object') return; for (const [k, val] of Object.entries(x)) { if (['id', 'quoteId', 'customerId'].includes(k) && typeof val === 'string' && !seen.has(k)) { last[k] = val; seen.add(k); } else if (k === 'customers' && typeof val?.[0] === 'string') last.customerId = val[0]; else walk(val); } };
   walk(Array.isArray(v) ? v[0] : v);
 };
-const fill = (s) => s.replace(/\{\{(id|quoteId|customerId)\}\}/g, (_, k) => last[k] ?? `{{${k}}}`);
+const fill = (s) => s.replace(/\{\{(id|quoteId|customerId|rand)\}\}/g, (_, k) => k === 'rand' ? Math.random().toString(36).slice(2, 8) : last[k] ?? `{{${k}}}`);
 function show(i) {
   const c = CAPS[i];
   document.querySelectorAll('nav button').forEach((b, j) => b.setAttribute('aria-current', String(i === j)));
