@@ -5,7 +5,7 @@
 - **Pages:** home, /about, /connect (contact), /privacy-notice, 404. Plus a redirect stub for every page of the old Solutions site (e.g. /meta-ads, /blog, /contact, /privacy) to the same path on marketing.iviasolutions.in, keeping query strings (UTMs) and hashes. Unknown paths also go to marketing via 404.html.
 - **Contacts:** connect@iviasolutions.in, support@iviasolutions.in, WhatsApp/phone +91 86 07 07 05 05.
 - **Rules:** no invented clients, numbers or legal details. SEO and GEO on every page. Chat assistant persona `group` through the shared Worker.
-- **Tracking:** same tracking.js as Studio/Tech (GA4 G-GDV2GVXPKS, Meta Pixel 1299160462262289, Clarity vr3gfchndq).
+- **Tracking:** same tracking.js as Studio/Tech (GA4 G-GDV2GVXPKS, Meta Pixel 1090310874025270, Clarity vr3gfchndq).
 
 ## Build
 `python3 build/build.py` regenerates pages, stubs (from `git ls-files` of ~/Downloads/iviasolutions-site), sitemap.xml, robots.txt, llms.txt and assets/chat-kb.js. Bump `V` on CSS/JS changes.
