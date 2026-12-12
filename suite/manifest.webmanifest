@@ -1,0 +1,19 @@
+{
+  "name": "IVIA Suite",
+  "short_name": "IVIA",
+  "description": "Plan, make and approve your social posts, and see your marketing in one place.",
+  "start_url": "/suite/",
+  "scope": "/suite/",
+  "display": "standalone",
+  "background_color": "#0B1020",
+  "theme_color": "#0B1020",
+  "icons": [
+    { "src": "/suite/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/suite/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/suite/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Calendar", "url": "/suite/social" },
+    { "name": "Inbox", "url": "/suite/social/inbox" }
+  ]
+}
