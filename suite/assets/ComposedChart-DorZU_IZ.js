@@ -1,1 +1,0 @@
-import{Mt as e,Ot as t}from"./index-B4H3EwHz.js";import{t as n,yt as r}from"./CartesianChart-DRpjsNx-.js";var i=e(t()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(n,{chartName:`ComposedChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:r,categoricalChartProps:e,ref:t}));export{o as t};
