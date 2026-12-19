@@ -1,1 +1,0 @@
-import{Tt as e,xt as t}from"./index-CBc_tTiq.js";import{t as n,yt as r}from"./CartesianChart-CQ1navj6.js";var i=e(t()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(n,{chartName:`ComposedChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:r,categoricalChartProps:e,ref:t}));export{o as t};
