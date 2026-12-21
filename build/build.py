@@ -303,7 +303,7 @@ def suite_page():
             'Run Google Ads, Meta Ads and Amazon Ads: campaigns, budgets, bids, keywords and ads.',
             'Check tracking in Google Analytics, Search Console and Tag Manager, and fix what is broken.',
             'Keep products in Google Merchant Center up to date.',
-            'Measure which channels bring sales with marketing mix modelling (IVIA Mix) and plan budgets from it.',
+            'Measure which channels bring sales with marketing mix modelling and plan budgets from it.',
             'Run store work such as stock, orders, delivery, returns and customer messages.']),
         ('Who it is for', ['Brands that work with IVIA. You sign in with your own IVIA account and see only the brands you have access to.']),
         ('How it uses your Google account', [
