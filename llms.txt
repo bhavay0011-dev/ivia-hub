@@ -16,3 +16,4 @@ Contact: connect@iviasolutions.in (enquiries), support@iviasolutions.in (existin
 - [About IVIA Solutions](https://www.iviasolutions.in/about): IVIA Solutions is an India-based group of three specialist companies for marketing, websites and stores, and software engineering.
 - [Contact IVIA Solutions](https://www.iviasolutions.in/connect): Contact the IVIA group by form, email or WhatsApp. Tell us what you need and we route you to IVIA Marketing, IVIA Studio or IVIA Technologies.
 - [Privacy Notice](https://www.iviasolutions.in/privacy-notice): How IVIA Solutions collects, uses and protects personal data from www.iviasolutions.in, the chat assistant and the contact form.
+- [IVIA Suite: ads, analytics and store in one app](https://www.iviasolutions.in/ivia-suite): IVIA Suite is the web app from IVIA for running and measuring ads, website tracking and an online store. See what it does and how it uses Google data.
