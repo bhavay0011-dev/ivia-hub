@@ -17,3 +17,4 @@ Contact: connect@iviasolutions.in (enquiries), support@iviasolutions.in (existin
 - [Contact IVIA Solutions](https://www.iviasolutions.in/connect): Contact the IVIA group by form, email or WhatsApp. Tell us what you need and we route you to IVIA Marketing, IVIA Studio or IVIA Technologies.
 - [Privacy Notice](https://www.iviasolutions.in/privacy-notice): How IVIA Solutions collects, uses and protects personal data from www.iviasolutions.in, the chat assistant and the contact form.
 - [IVIA Suite: ads, analytics and store in one app](https://www.iviasolutions.in/ivia-suite): IVIA Suite is the web app from IVIA for running and measuring ads, website tracking and an online store. See what it does and how it uses Google data.
+- [IVIA Suite privacy policy](https://www.iviasolutions.in/suite-privacy): What IVIA Suite reads and changes in your Google accounts, who can see it, how long it is kept, and how to disconnect or delete it.
