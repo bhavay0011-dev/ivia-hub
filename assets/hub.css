@@ -74,7 +74,7 @@ p.muted{margin-top:20px;max-width:46ch}
 .menu-open .mb-i i:first-child{transform:translateY(3.25px) rotate(45deg)}
 .menu-open .mb-i i:last-child{transform:translateY(-3.25px) rotate(-45deg)}
 @media (max-width:1180px){.clock{display:none}}
-@media (max-width:860px){.hdr-nav{display:none}.brand{margin-right:auto}}
+@media (max-width:900px){.hdr-nav{display:none}.brand{margin-right:auto}}
 @media (max-width:560px){.hdr-cta{display:none}}
 
 /* menu */
@@ -96,7 +96,7 @@ p.muted{margin-top:20px;max-width:46ch}
 .js .menu .menu-main li,.js .menu .mco{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .7s var(--e)}
 .menu-open .menu .menu-main li,.menu-open .menu .mco{opacity:1;transform:none}
 .menu-open .menu li:nth-child(2),.menu-open .menu .mco:nth-of-type(2){transition-delay:.08s}
-.menu-open .menu li:nth-child(3),.menu-open .menu .mco:nth-of-type(3){transition-delay:.16s}
+.menu-open .menu li:nth-child(n+3),.menu-open .menu .mco:nth-of-type(3){transition-delay:.16s}
 @media (max-width:760px){.menu-in{grid-template-columns:1fr;padding-top:96px}}
 
 /* iris page transition: a dark circle grows from the click point, and shrinks away on the next page */

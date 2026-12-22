@@ -3,7 +3,7 @@ Generates every page, redirect stubs for the old Solutions URLs, sitemap.xml, ro
 import os, re, json, html, datetime, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 13  # bump on every CSS/JS change (cache-busting)
+V = 14  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'
@@ -127,12 +127,12 @@ def header():
     menu_co = ''.join(f'<a class="mco" href="{c["url"]}" data-co="{c["key"]}"><i></i><span><b>{E(c["name"])}</b><small>{E(c["line"])}</small></span>{ic("arrow")}</a>' for c in CO)
     return f'''<header class="hdr" id="hdr"><div class="hdr-in">
 <a class="brand" href="/" aria-label="{NAME} home"><img src="/assets/logo-ink.png" width="58" height="36" alt="IVIA"><span>Solutions</span></a>
-<nav class="hdr-nav" aria-label="Group companies">{nav}</nav>
+<nav class="hdr-nav" aria-label="Main">{nav}<a href="/ivia-suite">IVIA Suite</a></nav>
 <a class="btn sm dk hdr-cta" href="/connect">Talk to us {ic("plus")}</a>
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="mb-l">Menu</span><span class="mb-i" aria-hidden="true"><i></i><i></i></span></button>
 </div></header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu"><div class="menu-in">
-<nav class="menu-main" aria-label="Pages"><p class="mk">Pages</p><ul><li><a href="/">Home</a></li><li><a href="/about">About the group</a></li><li><a href="/connect">Contact</a></li></ul>
+<nav class="menu-main" aria-label="Pages"><p class="mk">Pages</p><ul><li><a href="/">Home</a></li><li><a href="/about">About the group</a></li><li><a href="/ivia-suite">IVIA Suite</a></li><li><a href="/connect">Contact</a></li></ul>
 <div class="menu-ct"><a href="mailto:{EMAIL}">{EMAIL}</a><a href="https://wa.me/{WA}">WhatsApp {PHONE}</a></div></nav>
 <nav class="menu-cos" aria-label="Companies"><p class="mk">Our companies</p>{menu_co}</nav>
 </div></div>
@@ -145,7 +145,7 @@ def footer():
     word = ''.join(f'<span>{ch}</span>' for ch in 'IVIA')
     return f'''<footer class="ft">
 <div class="wrap ft-grid">{cols}
-<div><p class="fh">Group</p><ul><li><a href="/about">About</a></li><li><a href="/connect">Contact</a></li><li><a href="/privacy-notice">Privacy</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="mailto:{SUPPORT}">{SUPPORT}</a></li><li><a href="https://wa.me/{WA}">WhatsApp {PHONE}</a></li></ul></div>
+<div><p class="fh">Group</p><ul><li><a href="/about">About</a></li><li><a href="/ivia-suite">IVIA Suite</a></li><li><a href="/connect">Contact</a></li><li><a href="/privacy-notice">Privacy</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="mailto:{SUPPORT}">{SUPPORT}</a></li><li><a href="https://wa.me/{WA}">WhatsApp {PHONE}</a></li></ul></div>
 </div>
 <div class="ft-word" aria-hidden="true">{word}</div>
 <div class="wrap ft-bot"><span>© {datetime.date.today().year} {NAME}. India, working worldwide.</span><span>Marketing · Studio · Technologies</span></div>
@@ -204,7 +204,8 @@ def home():
 <nav class="hero-soc" aria-label="Quick contact"><a href="mailto:{EMAIL}">Email</a><a href="https://wa.me/{WA}">WhatsApp</a></nav></div></section>
 <section class="sec" id="companies"><div class="wrap">
 <div class="sec-head"><p class="kicker">The group</p><h2 class="h2" data-words>Three companies, one standard</h2><p class="muted" data-r>Each company does one kind of work, with its own specialists. Pick the door that matches what you need.</p></div>
-<div class="doors">{doors}</div></div></section>
+<div class="doors">{doors}</div>
+<a class="mco" style="margin-top:48px" href="/ivia-suite" data-r><span><b>IVIA Suite</b><small>One web app to run and measure your ads, website tracking and online store. Made by IVIA for the brands we work with.</small></span>{ic("arrow")}</a></div></section>
 <section class="sec alt"><div class="wrap two">
 <div class="sticky"><p class="kicker">Find your team</p><h2 class="h2" data-words>Which company do I need?</h2><p class="muted" data-r>Match your goal to the company that does it every day. If it spans more than one, we bring them together.</p></div>
 <ol class="needs">{needs}</ol></div></section>
