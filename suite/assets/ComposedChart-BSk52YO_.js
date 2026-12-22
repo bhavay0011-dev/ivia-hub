@@ -1,0 +1,1 @@
+import{Lt as e,Nt as t}from"./index-D_W4OyKZ.js";import{t as n,yt as r}from"./CartesianChart-BMC-e83O.js";var i=e(t()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(n,{chartName:`ComposedChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:r,categoricalChartProps:e,ref:t}));export{o as t};
