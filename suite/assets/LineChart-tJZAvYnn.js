@@ -1,1 +1,0 @@
-import{It as e,Mt as t}from"./index-CIDDXaXR.js";import{t as n,yt as r}from"./CartesianChart-MLdWScj_.js";var i=e(t()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(n,{chartName:`LineChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:r,categoricalChartProps:e,ref:t}));export{o as t};
