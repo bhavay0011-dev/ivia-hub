@@ -9,7 +9,7 @@
 <li><b>Search Console.</b> We read clicks, impressions, click rate and position by search and page, page index status, and sitemaps. We can submit or remove a sitemap.</li>
 <li><b>Tag Manager.</b> We read the tags, triggers, variables and versions in your container. We can change tags, triggers, variables, folders and templates, and publish a new version.</li>
 <li><b>Merchant Center, only if you press Allow Merchant Center.</b> We read products, data sources, account and product issues, and reports. We can add or update products and data sources.</li>
-<li><b>Sales and customer lists, only if you press Allow sales and customer lists.</b> If you ask us to send sales or leads that closed off your website, we send them only to your own Google Ads account. Emails, phone numbers and names are hashed before they are sent to Google. You must have your customers' permission for this.</li>
+<li><b>Sales and customer lists, only if you press Allow sales and customer lists.</b> You can then ask us to send two things to your own Google Ads account, and to no other account: sales and leads that were completed away from your website (for example by phone or in a shop), so Google Ads can count them as results; and lists of your customers, so you can show ads to them or leave them out. Before sending, we turn emails, phone numbers and names into a code (a SHA-256 hash), as Google requires, so Google can match them to Google accounts. Country, postal code, and the date, time, value, currency, source and order number of a sale, and the Google click ID if you have it, are sent as they are. With each upload we pass Google your statement of whether these customers agreed to their data being used for ads and for personalised ads. Your brand decides what is sent and is responsible for it: you must tell your customers that you share their details with service providers such as Google for advertising, and get their consent where the law or Google's rules require it, including Google's EU user consent policy for people in the EEA, the UK and Switzerland. To withdraw this permission, press Disconnect on the Google card or remove IVIA Suite in your Google Account permissions.</li>
 </ul>
 <h2>How we use it</h2>
 <p>We use Google data only to provide the features you see in IVIA Suite:</p>
@@ -20,7 +20,7 @@
 <li>make changes to your Google accounts that a person asks for or approves, or that run automatically inside limits set for your brand.</li>
 </ul>
 <p>We do not use your Google data to advertise to you, to build profiles of people, or to decide anyone's credit or loans. We do not show one brand's Google data to another brand. The marketing measurement part can show a typical return per advertising channel, worked out from at least three other brands' results. It does not name the brands or say whose result a figure comes from.</p>
-<p>If you ask us to upload a customer list to your Google Ads account, we send it only to that Google Ads account. You must have your customers' permission for this.</p>
+<p>If you press Allow sales and customer lists, we use your sales, leads and customer lists only to send them to your own Google Ads account, as described under What we access. We do not use them for anything else, show them to another brand, or send them through our AI assistant to anyone other than your own Google Ads account.</p>
 <h2>Who can see it</h2>
 <ul>
 <li><b>People you allow.</b> Users with access to your brand in IVIA Suite.</li>
@@ -33,6 +33,7 @@
 <li><b>Anthropic</b> provides the Claude AI model behind our assistant. When you or IVIA staff ask the assistant a question, the Google data needed to answer it is sent to Anthropic with the question. Anthropic may process it outside India. Under its commercial terms, Anthropic may not train its models on this data.</li>
 <li><b>Cloudflare and our email provider</b> deliver our emails, such as sign-in codes and approval requests. They handle your email address and the message.</li>
 </ul>
+<p>Our AI assistant runs on Anthropic's API. When you ask it about your customers, orders or sales, it may read those details to answer you, and Anthropic processes them under its commercial API terms.</p>
 <p>If you connect IVIA Suite to an outside AI app yourself, that app receives the data you ask it for, under its own privacy policy.</p>
 <p>We may also disclose data if the law requires it, or to investigate abuse or a security problem. We would transfer Google data as part of a merger or sale of our business only with your explicit consent first.</p>
 <h2>Google's Limited Use rules</h2>
@@ -43,12 +44,13 @@
 <li>The Google sign-in token is encrypted (AES-256-GCM) before it is saved. We do not show it in the app.</li>
 <li>Data travels over encrypted HTTPS connections, and Google Cloud encrypts it where it is stored.</li>
 <li>Each brand's data is kept separate and needs a signed-in user with access to that brand.</li>
-<li>We save daily and weekly reports from Google Ads, Google Analytics and Search Console, and a list of your Tag Manager setup, so the app can show trends. We also keep a record of changes made.</li>
+<li>We save daily reports from Google Ads, Google Analytics and Search Console, a weekly report from Google Ads, and a list of your Tag Manager setup, so the app can show trends. We also keep a record of changes made.</li>
 </ul>
 <h2>How long we keep it, and how to delete it</h2>
 <ul>
 <li><b>Stop access at any time.</b> Press <b>Disconnect</b> on the Google card in IVIA Suite, or email support@iviasolutions.in and we will do it for you. We then cancel the permission at Google and delete the saved token. You can also remove <b>IVIA</b> from <a href="https://myaccount.google.com/connections">your Google Account's connections</a>. That stops our access, but press Disconnect or email us as well so your saved data is deleted.</li>
 <li><b>Saved data.</b> After you press Disconnect, IVIA Suite deletes the saved Google Ads, Google Analytics, Search Console and Tag Manager reports, the Google ad costs it pulled, and the suggestions made from them within 30 days, unless you connect Google again before then. You can also press <b>Delete it now</b>.</li>
+<li><b>Sales and customer lists.</b> We do not keep the details after they are sent to Google Ads. We keep only a record of when a list or set of sales was sent, how many rows it had, and the consent you stated.</li>
 <li><b>Marketing measurement data.</b> The marketing measurement part keeps its own copy of the ad cost and results used in its models. We delete it within 30 days of your written request to support@iviasolutions.in.</li>
 <li><b>What we keep.</b> The record of changes made in your Google accounts, and cost files you uploaded yourself.</li>
 <li><b>Backups.</b> Copies in our backups are removed within 7 days after the data is deleted.</li>
