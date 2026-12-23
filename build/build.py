@@ -283,7 +283,7 @@ def privacy_page():
         ('Your rights', f'Depending on where you live, including under India\'s Digital Personal Data Protection Act and the EU GDPR, you can ask to access, correct or delete your personal data, or withdraw consent. Email {SUPPORT} and we will respond.'),
         ('Changes', 'We will update this page when our practices change. The date below shows the last update.'),
     ]
-    body = ''.join(f'<h2>{E(h_)}</h2><p>{E(t)}</p>' for h_, t in secs) + f'<p class="muted">Last updated {datetime.date.today().strftime("%-d %B %Y")}.</p>'
+    body = ''.join(f'<h2>{E(h_)}</h2><p>{E(t)}</p>' for h_, t in secs) + '<p class="muted">Last updated 9 December 2026.</p>'  # change only when the text does
     graph = [org_node(), page_node(path, title, desc), crumbs_node(items)]
     h = head(path, title, desc, graph) + header() + f'''<main id="main">
 {phero(items, 'Privacy notice', 'What we collect on this website, why, and how to ask us to change or delete it.')}
@@ -338,7 +338,7 @@ def suite_privacy():
     text = open(os.path.join(ROOT, 'build', 'suite-privacy.html')).read()
     assert '[' not in text and 'DRAFT' not in text, 'unconfirmed draft text in suite-privacy.html'
     h = head(path, title, desc, [org_node(), page_node(path, title, desc), crumbs_node(items)]) + header() + f'''<main id="main">
-{phero(items, 'IVIA Suite privacy policy', 'What IVIA Suite does with data from your Google account, and how to stop it or delete it.')}
+{phero(items, 'IVIA Suite privacy policy', 'What IVIA Suite does with data from your Google, Facebook and Instagram accounts, and how to stop it or delete it.')}
 <section class="sec"><div class="wrap"><style>.prose p,.prose li{{margin-top:10px}}.prose ul{{list-style:disc;padding-left:20px;color:var(--mu)}}.prose a{{text-decoration:underline}}</style><article class="prose">{text}</article></div></section>
 </main>
 ''' + footer()
@@ -363,7 +363,8 @@ def stubs():
     files = subprocess.run(['git', 'ls-files', '*.html'], cwd=src, capture_output=True, text=True, check=True).stdout.split()
     n = 0
     for f in files:
-        if f in ('index.html', '404.html'): continue
+        # /mmm goes to IVIA Suite, not marketing; pages newer than the move never had an address here
+        if f in ('index.html', '404.html', 'mmm.html', 'mmm/index.html') or not os.path.exists(os.path.join(ROOT, f)): continue
         clean = '/' + (f[:-len('index.html')] if f.endswith('/index.html') else f[:-5])
         t = MKT + clean
         out = os.path.join(ROOT, f); os.makedirs(os.path.dirname(out), exist_ok=True)
