@@ -1,9 +1,10 @@
 """IVIA Solutions group hub (www.iviasolutions.in). Run from the site root: python3 build/build.py
 Generates every page, redirect stubs for the old Solutions URLs, sitemap.xml, robots.txt, llms.txt and the chat KB."""
 import os, re, json, html, datetime, subprocess
+import suite_tools
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 14  # bump on every CSS/JS change (cache-busting)
+V = 15  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'
@@ -205,7 +206,7 @@ def home():
 <section class="sec" id="companies"><div class="wrap">
 <div class="sec-head"><p class="kicker">The group</p><h2 class="h2" data-words>Three companies, one standard</h2><p class="muted" data-r>Each company does one kind of work, with its own specialists. Pick the door that matches what you need.</p></div>
 <div class="doors">{doors}</div>
-<a class="mco" style="margin-top:48px" href="/ivia-suite" data-r><span><b>IVIA Suite</b><small>One web app to run and measure your ads, website tracking and online store. Made by IVIA for the brands we work with.</small></span>{ic("arrow")}</a></div></section>
+<a class="mco" style="margin-top:48px" href="/ivia-suite" data-r><span><b>IVIA Suite</b><small>One web app to make content, run ads, manage your store and learn what drives sales. Made by IVIA for the brands we work with.</small></span>{ic("arrow")}</a></div></section>
 <section class="sec alt"><div class="wrap two">
 <div class="sticky"><p class="kicker">Find your team</p><h2 class="h2" data-words>Which company do I need?</h2><p class="muted" data-r>Match your goal to the company that does it every day. If it spans more than one, we bring them together.</p></div>
 <ol class="needs">{needs}</ol></div></section>
@@ -293,42 +294,58 @@ def privacy_page():
     write(path, h, title, desc)
 
 def suite_page():
-    # Google's app review reads this page: it says what the app does with Google data and links the privacy policy
+    # Google's app review reads this page: it says what the app does with Google data and links the privacy policy.
+    # The tools are in suite_tools.py. The Google and "How to stop" words must say the same as suite-privacy.html.
     path = '/ivia-suite'
     title = 'IVIA Suite: ads, analytics and store in one app'
-    desc = 'IVIA Suite is the web app from IVIA for running and measuring ads, website tracking and an online store. See what it does and how it uses Google data.'
+    desc = 'Everything IVIA Suite does: connect your channels, make content, run ads, manage your store, measure and plan. And how it uses your Google data.'
     items = [('Home', '/'), ('IVIA Suite', path)]
+    def tools(sid, name, intro, rows, alt):
+        li = ''.join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p></li>' for _, t, d in rows)
+        return f'''<section class="sec st{" alt" if alt else ""}" id="{sid}"><div class="wrap two"><div class="sticky"><h2 class="h2">{E(name)}</h2><p class="muted">{E(intro)}</p></div><details class="st-d" open><summary><span>See the tools</span>{ic("plus")}</summary><ul class="st-l">{li}</ul></details></div></section>'''
+    groups = [*suite_tools.STEPS, suite_tools.AI]
     secs = [
-        ('What you can do', [
-            'See your ad cost, website visits, searches and sales together, by day and by channel.',
-            'Run Google Ads, Meta Ads and Amazon Ads: campaigns, budgets, bids, keywords and ads.',
-            'Check tracking in Google Analytics, Search Console and Tag Manager, and fix what is broken.',
-            'Keep products in Google Merchant Center up to date.',
-            'Measure which channels bring sales with marketing mix modelling and plan budgets from it.',
-            'Run store work such as stock, orders, delivery, returns and customer messages.']),
-        ('Who it is for', ['Brands that work with IVIA. You sign in with your own IVIA account and see only the brands you have access to.']),
-        ('How it uses your Google account', [
-            'Connecting Google is your choice. You press Sign in with Google inside IVIA Suite, and Google shows you each permission, under the app name IVIA, before anything is shared.',
-            'Google Ads: reads campaigns, cost and results, and changes campaigns, budgets, bids, keywords and ads.',
-            'Google Analytics: reads visit, revenue and key event reports, and manages key events and property settings.',
-            'Search Console: reads searches, positions and page index status, and submits sitemaps.',
+        ('who', 'Who it is for', ['Brands that work with IVIA. You sign in with your own IVIA account and see only the brands you have access to.',
+            'IVIA staff run the tools and make the changes. You see the results, and approve or reject what we send you.',
+            'Budget plans need a yes from your approver or an IVIA admin. Posts need a yes too, unless automatic approval is switched on.',
+            'Some tools need a connection first, and IVIA sets those up with you. Posting straight to Instagram, Facebook, YouTube and Google Business Profile is still being set up.']),
+        ('google', 'How it uses your Google account', [
+            'Connecting Google is your choice. You, or someone you have authorised, press Sign in with Google inside IVIA Suite, and Google shows each permission, under the app name IVIA, before anything is shared. We also read the email address of the Google account that signs in. You can share Google Ads or Google Analytics by giving IVIA\'s own Google account access instead.',
+            'Google Ads: reads campaigns, cost and results, and changes campaigns, budgets, bids, keywords, ads, audiences and conversion tracking.',
+            'Google Analytics: reads visit, revenue and key event reports, and manages key events, audiences, data streams, property settings, and links to Google Ads and BigQuery.',
+            'Search Console: reads searches, positions and page index status, and submits or removes sitemaps.',
             'Tag Manager: reads your container, and edits and publishes tags.',
-            'Merchant Center, only if you allow it separately: reads products and issues, and updates products.',
-            'Changes are made when a person asks for or approves them, or automatically inside limits set for your brand. IVIA staff working on your account can view this data to provide the service. We do not sell it or use it to advertise to you.']),
-        ('How to stop', [
-            'Press Disconnect on the Google card in IVIA Suite, or remove IVIA in your Google Account. When you press Disconnect, IVIA cancels its permission at Google, and saved Google reports are deleted within 30 days, or at once if you choose. A record of the changes made in Google is kept.']),
-        ('Help', [f'IVIA Suite is made and run by IVIA. Email {SUPPORT} for help or for any question about your data.']),
+            'Merchant Center, only if you allow it separately: reads products and issues, and changes products, data sources, promotions and account settings, such as shipping and returns.',
+            'Sales and customer lists, only if you allow it separately: sends the sales and customer lists you choose to your own Google Ads account. Emails, phone numbers and names are turned into a code first. Country, postal code, the details of the sale, the Google click ID and the consent you state are sent as they are.',
+            'Google Business Profile and YouTube, still being set up, and only if you connect them separately for social posting: reads your account details and Business Profile reviews, and publishes the posts and videos approved in IVIA Suite. Posts can be approved automatically if you switch that on. A review reply is sent only after a person approves it.',
+            'Changes are made when a person asks for or approves them, or automatically inside limits set for your brand. IVIA staff working on your account can view this data to provide the service. When you or IVIA staff ask the assistant a question, or ask for a drafted reply to a Google review, the data needed is sent to Anthropic, which provides the AI model. We do not sell your data or use it to advertise to you.']),
+        ('stop', 'How to stop', [
+            f'Email {SUPPORT} and we will disconnect Google for you. If your login can change connections, you can press Disconnect on the Google card yourself. IVIA then deletes its saved sign-in for your brand. It also cancels the permission at Google, unless the same Google login may still be used elsewhere in IVIA.',
+            f'Saved Google reports are deleted within 30 days, unless you connect Google again first. Ask us, or press Delete it now, to delete them at once. The copy used in marketing models is deleted within 30 days of an email to {SUPPORT}. A record of the changes made in Google is kept.',
+            'Business Profile and YouTube are connected separately, so they need their own Disconnect, under Channels in the Social part or by email. Their permission at Google stays on until you remove IVIA in your Google Account. Saved reviews are deleted when you ask us.',
+            'You can also remove IVIA in your Google Account at any time. That stops our access everywhere that login is used. Disconnect or email us as well, so your saved data is deleted. If you gave IVIA\'s own Google account access to your Google Ads or Google Analytics, remove it there too.']),
+        ('help', 'Help', [f'IVIA Suite is made and run by IVIA. Email {SUPPORT} for help or for any question about your data.']),
     ]
-    body = ''.join(f'<h2>{E(h_)}</h2>' + ''.join(f'<p style="margin-top:10px">{E(t)}</p>' for t in ts) for h_, ts in secs)
-    body += '<p style="margin-top:10px"><a href="/suite-privacy">Read the IVIA Suite privacy policy</a></p>'
+    body = ''.join(f'<h2 id="{i}">{E(h_)}</h2>' + ''.join(f'<p style="margin-top:10px">{E(t)}</p>' for t in ts) for i, h_, ts in secs)
+    body += '<p style="margin-top:10px"><a style="text-decoration:underline" href="/suite-privacy">Read the IVIA Suite privacy policy</a></p>'
+    jump = ''.join(f'<li><a href="#{i}">{E(n)}</a></li>' for i, n in [*((g[0], g[1]) for g in groups), ('works-with', 'What it connects to'), ('google', 'Your Google account')])
+    conn = ''.join(f'<li><h3>{E(t)}</h3><p>{E(d)}</p></li>' for t, d in suite_tools.CONNECTS)
     graph = [org_node(), page_node(path, title, desc), crumbs_node(items),
-             {'@type': 'SoftwareApplication', 'name': 'IVIA Suite', 'url': SITE + path, 'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'description': desc, 'publisher': {'@id': ORG}}]
+             {'@type': 'SoftwareApplication', 'name': 'IVIA Suite', 'url': SITE + path, 'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'description': desc,
+              'featureList': [t for g in groups for _, t, _ in g[3] if t != 'Still being set up'], 'publisher': {'@id': ORG}}]
     h = head(path, title, desc, graph) + header() + f'''<main id="main">
-{phero(items, 'IVIA Suite', 'One web app to run and measure your ads, website tracking and online store. Made by IVIA for the brands we work with.')}
-<section class="sec"><div class="wrap"><p class="cta-row"><a class="btn dk" href="/suite/">Sign in {ic("plus")}</a> <a class="btn ghost" href="/connect">Talk to us</a></p><article class="prose" data-r>{body}</article></div></section>
+{phero(items, 'IVIA Suite', 'One web app to connect your channels, make content, run ads, manage your store and learn what drives your sales. Made by IVIA for the brands we work with.')}
+<div class="wrap"><p class="cta-row"><a class="btn dk" href="/suite/">Sign in {ic("plus")}</a> <a class="btn ghost" href="/connect">Talk to us</a></p>
+<p class="muted" style="max-width:60ch">IVIA staff run these tools for your brand. You see the results, and approve or reject what we send you.</p>
+<nav aria-label="On this page"><ul class="st-j">{jump}</ul></nav></div>
+{"".join(tools(*g, i % 2) for i, g in enumerate(groups))}
+<script>if(matchMedia("(max-width:640px)").matches)document.querySelectorAll(".st-d").forEach(function(d){{d.open=false}})</script>
+<section class="sec st" id="works-with"><div class="wrap two"><div class="sticky"><h2 class="h2">What it connects to</h2><p class="muted">You choose what to connect.</p></div><ul class="st-l">{conn}</ul></div></section>
+<section class="sec st alt"><div class="wrap"><article class="prose">{body}</article></div></section>
 </main>
 ''' + footer()
     write(path, h, title, desc)
+    if (gone := suite_tools.missing()): print('NOT IN STEP with the Suite, fix build/suite_tools.py:', ', '.join(gone))
 
 def suite_privacy():
     # the text is build/suite-privacy.html; its date is typed there and changes only when the text does
@@ -404,6 +421,10 @@ def chat_kb():
             [c['name'].lower(), 'what is ' + c['name'].lower()] + [s.lower() for s in c['svcs'][:4]],
             f"**{c['name']}**: {c['line'].lower()}. {c['about']}\nVisit [{c['url'].replace('https://', '')}]({c['url']}).",
             ['Which company do I need?', 'lead:Talk to the team'], c['url'], 'Visit ' + c['name'])
+    add('suite', 'IVIA Suite', 'ivia suite app platform dashboard software tool login sign in features connect create advertise sell deliver learn plan',
+        ['ivia suite', 'what is ivia suite', 'what does ivia suite do', 'suite login'],
+        '**IVIA Suite** is our web app for the brands we work with. It connects your channels, makes content, runs Meta, Google and Amazon ads, helps manage your store, and measures what drives sales. See [everything it does](/ivia-suite) or [sign in](/suite/).',
+        ['Which company do I need?', 'lead:Talk to the team'], '/ivia-suite', 'IVIA Suite')
     add('which', 'Which company', 'which company need choose who should i talk route help ads website app software',
         ['which company do i need', 'who should i talk to'],
         'For ads, SEO, GEO and tracking: **IVIA Marketing**. For a website, store, app or chatbot: **IVIA Studio**. For custom software, AI agents, cloud, data or security: **IVIA Technologies**. Tell me what you want to do and I will point you to the right one.',
