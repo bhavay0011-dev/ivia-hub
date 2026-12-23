@@ -1,1 +1,0 @@
-import{Ft as e,zt as t}from"./index-omRU0-tE.js";import{t as n,yt as r}from"./CartesianChart-BpkrSLt8.js";var i=t(e()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(n,{chartName:`ComposedChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:r,categoricalChartProps:e,ref:t}));export{o as t};
