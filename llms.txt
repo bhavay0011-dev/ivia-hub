@@ -1,19 +1,19 @@
 # IVIA Solutions
 
-> IVIA Solutions is an India-based group of three companies that work with businesses in India and worldwide. IVIA Marketing runs performance marketing, SEO and GEO. IVIA Studio designs and builds websites, online stores, apps and AI assistants. IVIA Technologies engineers software, AI agents, cloud and data systems.
+> IVIA Solutions is an India-based group of three companies that work with businesses in India and worldwide. IVIA Marketing runs performance marketing, SEO and GEO. IVIA Studio designs and builds websites, online stores and AI assistants. IVIA Technologies builds AI agents, online commerce, custom websites and apps, and virtual try-on, AR and VR.
 
 Contact: connect@iviasolutions.in (enquiries), support@iviasolutions.in (existing clients), WhatsApp +91 86 07 07 05 05.
 
 ## Companies
 
 - [IVIA Marketing](https://marketing.iviasolutions.in/): Performance marketing for D2C and ecommerce brands. Meta Ads, Google Ads, Amazon and marketplace advertising, creative, social media, SEO and GEO, tracking and marketing mix modelling, run by one team that reports in revenue, not clicks.
-- [IVIA Studio](https://studio.iviasolutions.in/): Websites, stores and AI assistants for growing businesses. Websites, Shopify and WooCommerce stores, mobile and web apps, AI chatbots, voice agents and WhatsApp bots, designed and coded from scratch and built SEO and GEO-ready.
-- [IVIA Technologies](https://tech.iviasolutions.in/): Software engineering, AI, cloud and data. AI strategy and agents, generative AI, product and enterprise engineering, mobile apps, cloud and DevOps, data platforms, cybersecurity, QA and commerce engineering for companies that run on software.
+- [IVIA Studio](https://studio.iviasolutions.in/): Websites, stores and AI assistants for growing businesses. Websites, landing pages, Shopify and WooCommerce stores, AI chatbots, voice agents and WhatsApp bots, designed and coded from scratch and built SEO and GEO-ready.
+- [IVIA Technologies](https://tech.iviasolutions.in/): AI agents, commerce, websites and apps, AR and VR. AI agents that work inside your own tools, document AI and workflow automation, commerce systems for orders, stock and payments, custom web and mobile apps, UX design, and virtual try-on, AR and VR.
 
 ## Pages
 
-- [IVIA Solutions](https://www.iviasolutions.in/): IVIA Solutions is three companies: IVIA Marketing for ads, SEO and GEO, IVIA Studio for websites and stores, IVIA Technologies for software and AI.
-- [About IVIA Solutions](https://www.iviasolutions.in/about): IVIA Solutions is an India-based group of three specialist companies for marketing, websites and stores, and software engineering.
+- [IVIA Solutions](https://www.iviasolutions.in/)
+- [About IVIA Solutions](https://www.iviasolutions.in/about)
 - [Contact IVIA Solutions](https://www.iviasolutions.in/connect): Contact the IVIA group by form, email or WhatsApp. Tell us what you need and we route you to IVIA Marketing, IVIA Studio or IVIA Technologies.
 - [Privacy Notice](https://www.iviasolutions.in/privacy-notice): How IVIA Solutions collects, uses and protects personal data from www.iviasolutions.in, the chat assistant and the contact form.
 - [IVIA Suite: ads, analytics and store in one app](https://www.iviasolutions.in/ivia-suite): Everything IVIA Suite does: connect your channels, make content, run ads, manage your store, measure and plan. And how it uses your Google data.

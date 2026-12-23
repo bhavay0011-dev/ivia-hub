@@ -13,11 +13,15 @@ PHONE, PHONE_E164, WA = '+91 86 07 07 05 05', '+918607070505', '918607070505'
 MOTION = 'https://cdn.jsdelivr.net/npm/motion@15.0.1/dist/motion.js'
 INDEXNOW = '003766d8b3ae4c6ff58a90e2e03188e4'
 ORG = SITE + '/#org'
+# HOLD (24 Dec 2026): Google is reviewing the IVIA app and reads these pages, so the build must not rewrite them.
+# When Google has approved the app, empty this tuple, rebuild and check the diff (their wording, footer and lastmod then catch up).
+HELD = ('ivia-suite.html', 'connect.html', 'privacy-notice.html', 'suite-privacy.html', 'build/suite-privacy.html')
+HELD_DATE = '2026-12-23'  # their last real change, for sitemap.xml
 E = lambda s: html.escape(s, quote=True)
 
 SUMMARY = ('IVIA Solutions is an India-based group of three companies that work with businesses in India and worldwide. '
-           'IVIA Marketing runs performance marketing, SEO and GEO. IVIA Studio designs and builds websites, online stores, apps and AI assistants. '
-           'IVIA Technologies engineers software, AI agents, cloud and data systems.')
+           'IVIA Marketing runs performance marketing, SEO and GEO. IVIA Studio designs and builds websites, online stores and AI assistants. '
+           'IVIA Technologies builds AI agents, online commerce, custom websites and apps, and virtual try-on, AR and VR.')
 
 CO = [
     dict(key='marketing', name='IVIA Marketing', url='https://marketing.iviasolutions.in', verb='Grow',
@@ -26,12 +30,12 @@ CO = [
          svcs=['Meta Ads', 'Google Ads', 'Amazon & marketplaces', 'Performance creative', 'SEO & GEO', 'Analytics & tracking', 'Marketing mix modelling', 'Email & WhatsApp']),
     dict(key='studio', name='IVIA Studio', url='https://studio.iviasolutions.in', verb='Launch',
          line='Websites, stores and AI assistants for growing businesses',
-         about='Websites, Shopify and WooCommerce stores, mobile and web apps, AI chatbots, voice agents and WhatsApp bots, designed and coded from scratch and built SEO and GEO-ready.',
-         svcs=['Websites', 'Shopify & WooCommerce', 'Mobile & web apps', 'AI chatbots', 'WhatsApp bots', 'Local SEO & Google Business Profile']),
+         about='Websites, landing pages, Shopify and WooCommerce stores, AI chatbots, voice agents and WhatsApp bots, designed and coded from scratch and built SEO and GEO-ready.',
+         svcs=['Websites', 'Landing pages', 'Shopify & WooCommerce', 'AI chatbots', 'WhatsApp bots', 'Local SEO & Google Business Profile']),
     dict(key='tech', name='IVIA Technologies', url='https://tech.iviasolutions.in', verb='Scale',
-         line='Software engineering, AI, cloud and data',
-         about='AI strategy and agents, generative AI, product and enterprise engineering, mobile apps, cloud and DevOps, data platforms, cybersecurity, QA and commerce engineering for companies that run on software.',
-         svcs=['AI strategy & agents', 'Generative AI', 'Product engineering', 'Mobile & enterprise apps', 'Cloud & DevOps', 'Data & analytics', 'Cybersecurity', 'Commerce engineering']),
+         line='AI agents, commerce, websites and apps, AR and VR',
+         about='AI agents that work inside your own tools, document AI and workflow automation, commerce systems for orders, stock and payments, custom web and mobile apps, UX design, and virtual try-on, AR and VR.',
+         svcs=['AI agents', 'Generative AI', 'Online commerce', 'Web apps & SaaS', 'Mobile apps', 'Virtual try-on, AR & VR', 'Document AI', 'UX design']),
 ]
 C = {c['key']: c for c in CO}
 
@@ -41,10 +45,10 @@ NEEDS = [
     ('Tracking and dashboards I can trust', 'marketing'),
     ('A new website, landing page or online store', 'studio'),
     ('A chatbot or WhatsApp bot that answers customers', 'studio'),
-    ('An app for my customers or my team', 'studio'),
     ('An AI agent that works inside our systems', 'tech'),
-    ('A custom platform, integration or enterprise app', 'tech'),
-    ('Cloud migration, DevOps or security for what we run', 'tech'),
+    ('An app for my customers or my team', 'tech'),
+    ('Orders, stock and payments that work together', 'tech'),
+    ('Virtual try-on, AR or VR for my shoppers', 'tech'),
 ]
 
 TOGETHER = [
@@ -54,9 +58,6 @@ TOGETHER = [
 ]
 
 FAQ = [
-    ('What is IVIA Solutions?', SUMMARY),
-    ('Which IVIA company should I talk to?', 'For ads, SEO, GEO and growth, talk to IVIA Marketing. For a website, online store, app or chatbot, talk to IVIA Studio. For custom software, AI agents, cloud, data or security, talk to IVIA Technologies. Not sure? Write to ' + EMAIL + ' and we will route you.'),
-    ('Can one team handle my ads and my website together?', 'Yes. IVIA Marketing and IVIA Studio often work on the same brand: Studio builds the site or store and Marketing runs the campaigns and tracking, under one plan and one point of contact.'),
     ('Where is IVIA Solutions based?', 'In India. All three companies work remotely with clients in India and worldwide, over video calls, WhatsApp and email.'),
     ('How do I contact IVIA Solutions?', f'Email {EMAIL} for new work, {SUPPORT} if you are an existing client, or WhatsApp or call {PHONE}.'),
     ('Where did the old iviasolutions.in marketing pages go?', 'They moved to marketing.iviasolutions.in, the new home of IVIA Marketing. Old links redirect automatically to the same page there.'),
@@ -140,7 +141,7 @@ def header():
 <div class="iris" aria-hidden="true"></div>
 '''
 
-IVG = '<!--ivg--><details class="ivg"><summary><span class="ivg-d" aria-hidden="true"></span>IVIA group <small style="opacity:.8;font-weight:500">· 3 sites</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></summary><div class="ivg-m" role="navigation" aria-label="IVIA group websites"><a class="ivg-h" href="https://www.iviasolutions.in/" aria-current="true"><small>Parent company</small>IVIA Solutions<small>One group, three companies (you are here)</small></a><p class="ivg-l">Our companies</p><a href="https://marketing.iviasolutions.in/">IVIA Marketing<small>Ads, SEO and growth</small></a><a href="https://studio.iviasolutions.in/">IVIA Studio<small>Websites, apps and stores</small></a><a href="https://tech.iviasolutions.in/">IVIA Technologies<small>AI, software, cloud and data</small></a></div></details><!--/ivg-->'
+IVG = '<!--ivg--><details class="ivg"><summary><span class="ivg-d" aria-hidden="true"></span>IVIA group <small style="opacity:.8;font-weight:500">· 3 sites</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></summary><div class="ivg-m" role="navigation" aria-label="IVIA group websites"><a class="ivg-h" href="https://www.iviasolutions.in/" aria-current="true"><small>Parent company</small>IVIA Solutions<small>One group, three companies (you are here)</small></a><p class="ivg-l">Our companies</p><a href="https://marketing.iviasolutions.in/">IVIA Marketing<small>Ads, SEO and growth</small></a><a href="https://studio.iviasolutions.in/">IVIA Studio<small>Websites, stores and AI assistants</small></a><a href="https://tech.iviasolutions.in/">IVIA Technologies<small>AI agents, commerce, apps, AR and VR</small></a></div></details><!--/ivg-->'
 def footer():
     cols = ''.join(f'<div><p class="fh"><a href="{c["url"]}" data-co="{c["key"]}"><i></i>{E(c["name"])}</a></p><ul>' + ''.join(f'<li>{E(s)}</li>' for s in c['svcs'][:6]) + '</ul></div>' for c in CO)
     word = ''.join(f'<span>{ch}</span>' for ch in 'IVIA')
@@ -157,9 +158,10 @@ def footer():
 
 def write(path, html_, title, desc, sitemap=True):
     rel = 'index.html' if path == '/' else path.strip('/') + '.html'
+    if sitemap: PAGES.append((path, title, desc))
+    if rel in HELD: return
     fp = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, 'w').write(html_)
-    if sitemap: PAGES.append((path, title, desc))
 
 def phero(items, h1, answer):
     cr = ' <span>/</span> '.join(f'<a href="{u}">{E(n)}</a>' if i < len(items) - 1 else f'<span aria-current="page">{E(n)}</span>' for i, (n, u) in enumerate(items))
@@ -171,7 +173,7 @@ def faq_html(faq):
 
 def band():
     return f'''<section class="band"><div class="wrap"><h2 class="h2" data-words>Tell us where you want to go</h2>
-<p data-r>One message reaches the whole group. We reply within a working day with the right people on the thread.</p>
+<p data-r>We reply within a working day with the right people on the thread.</p>
 <div class="band-cta" data-r><a class="btn wh" href="/connect">Talk to us {ic("plus")}</a><a class="btn ghost-l" href="https://wa.me/{WA}">WhatsApp {PHONE}</a></div></div></section>'''
 
 def orbit():
@@ -183,13 +185,13 @@ def orbit():
 def home():
     path = '/'
     title = 'IVIA Solutions | Marketing, Studio & Technologies'
-    desc = 'IVIA Solutions is three companies: IVIA Marketing for ads, SEO and GEO, IVIA Studio for websites and stores, IVIA Technologies for software and AI.'
+    desc = 'IVIA Solutions is three companies: IVIA Marketing for ads, SEO and GEO, IVIA Studio for websites and stores, IVIA Technologies for AI agents, apps and AR.'
     doors = ''
     for i, c in enumerate(CO):
         sv = ''.join(f'<li>{E(s)}</li>' for s in c['svcs'])
         doors += f'''<a class="door" href="{c["url"]}" data-co="{c["key"]}" data-r style="--d:{i * 0.1}s">
 <span class="d-n">0{i + 1}</span><span class="d-v">{E(c["verb"])}</span>
-<span class="d-body"><b class="d-name">{E(c["name"])}</b><span class="d-line">{E(c["line"])}</span><span class="d-about">{E(c["about"])}</span><ul class="d-svcs">{sv}</ul>
+<span class="d-body"><b class="d-name">{E(c["name"])}</b><span class="d-line">{E(c["line"])}</span><ul class="d-svcs">{sv}</ul>
 <span class="d-go">Visit {E(c["url"].replace("https://", ""))} {ic("plus")}</span></span></a>'''
     needs = ''.join(f'<li data-r><a href="{C[k]["url"]}" data-co="{k}"><span class="nd">{E(n)}</span><span class="nt"><i></i>{E(C[k]["name"])}</span>{ic("arrow")}</a></li>' for n, k in NEEDS)
     tog = ''.join(f'<li data-r style="--d:{i * 0.12}s"><span class="tn">0{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(TOGETHER))
@@ -199,16 +201,16 @@ def home():
 <section class="hero">{orbit()}
 <div class="wrap hero-in">
 <h1 class="h-xl" data-words>Grow, launch and scale with one group</h1>
-<p class="hero-sub">IVIA Solutions is three companies under one roof: IVIA Marketing runs ads, SEO and GEO, IVIA Studio builds websites and stores, IVIA Technologies engineers software and AI.</p>
+<p class="hero-sub">IVIA Solutions is three companies under one roof: IVIA Marketing runs ads, SEO and GEO, IVIA Studio builds websites and stores, IVIA Technologies builds AI agents, commerce systems, custom apps, AR and VR.</p>
 </div>
 <div class="wrap hero-bar"><a class="cue" href="#companies">[ Scroll to explore ]</a><a class="btn dk" href="/connect">Talk to us {ic("plus")}</a>
 <nav class="hero-soc" aria-label="Quick contact"><a href="mailto:{EMAIL}">Email</a><a href="https://wa.me/{WA}">WhatsApp</a></nav></div></section>
 <section class="sec" id="companies"><div class="wrap">
-<div class="sec-head"><p class="kicker">The group</p><h2 class="h2" data-words>Three companies, one standard</h2><p class="muted" data-r>Each company does one kind of work, with its own specialists. Pick the door that matches what you need.</p></div>
+<div class="sec-head"><p class="kicker">The group</p><h2 class="h2" data-words>Three companies, one standard</h2><p class="muted" data-r>Pick the door that matches what you need.</p></div>
 <div class="doors">{doors}</div>
 <a class="mco" style="margin-top:48px" href="/ivia-suite" data-r><span><b>IVIA Suite</b><small>One web app to make content, run ads, manage your store and learn what drives sales. Made by IVIA for the brands we work with.</small></span>{ic("arrow")}</a></div></section>
 <section class="sec alt"><div class="wrap two">
-<div class="sticky"><p class="kicker">Find your team</p><h2 class="h2" data-words>Which company do I need?</h2><p class="muted" data-r>Match your goal to the company that does it every day. If it spans more than one, we bring them together.</p></div>
+<div class="sticky"><p class="kicker">Find your team</p><h2 class="h2" data-words>Which company do I need?</h2><p class="muted" data-r>Match your goal to the company that does it every day.</p></div>
 <ol class="needs">{needs}</ol></div></section>
 <section class="sec"><div class="wrap">
 <div class="sec-head"><p class="kicker">How we work together</p><h2 class="h2" data-words>One plan across the group</h2></div>
@@ -223,18 +225,15 @@ def home():
 def about_page():
     path = '/about'
     title = 'About IVIA Solutions | Marketing, Studio & Tech'
-    desc = 'IVIA Solutions is an India-based group of three specialist companies for marketing, websites and stores, and software engineering.'
+    desc = 'IVIA Solutions is an India-based group of three specialist companies for marketing, websites and stores, and AI agents, commerce and apps.'
     items = [('Home', '/'), ('About', path)]
-    cos = ''.join(f'''<article class="co" data-co="{c["key"]}" data-r><p class="co-v"><i></i>{E(c["verb"])}</p><h2 class="h3">{E(c["name"])}</h2><p class="co-l">{E(c["line"])}.</p><p>{E(c["about"])}</p>
-<ul class="d-svcs">{"".join(f"<li>{E(s)}</li>" for s in c["svcs"])}</ul><a class="link" href="{c["url"]}">{E(c["url"].replace("https://", ""))} {ic("arrow")}</a></article>''' for c in CO)
-    prin = [('Specialists, not generalists', 'Each company hires for one kind of work, so the person doing the job does it every day.'),
-            ('Plain words and real numbers', 'We explain the work without jargon and never invent results. Sample work is labelled as sample work.'),
-            ('You own what we build', 'Ad accounts, code, designs, data and cloud accounts stay in your name.'),
-            ('One contact across the group', 'When a project needs more than one company, you still deal with one person.')]
+    cos = ''.join(f'''<article class="co" data-co="{c["key"]}" data-r><p class="co-v"><i></i>{E(c["verb"])}</p><h2 class="h3">{E(c["name"])}</h2><p class="co-l">{E(c["line"])}.</p><p>{E(c["about"])}</p><a class="link" href="{c["url"]}">{E(c["url"].replace("https://", ""))} {ic("arrow")}</a></article>''' for c in CO)
+    prin = [('Plain words and real numbers', 'We explain the work without jargon and never invent results. Sample work is labelled as sample work.'),
+            ('You own what we build', 'Ad accounts, code, designs, data and hosting accounts stay in your name.')]
     pr = ''.join(f'<li data-r><h3>{E(t)}</h3><p>{E(d)}</p></li>' for t, d in prin)
     graph = [org_node(), page_node(path, title, desc, 'AboutPage'), crumbs_node(items)]
     h = head(path, title, desc, graph) + header() + f'''<main id="main">
-{phero(items, 'About the IVIA group', SUMMARY)}
+{phero(items, 'About the IVIA group', SUMMARY.split('. ')[0] + '.')}
 <section class="sec"><div class="wrap"><div class="cos">{cos}</div></div></section>
 <section class="sec alt"><div class="wrap two"><div><p class="kicker">How we work</p><h2 class="h2" data-words>What every IVIA company holds to</h2></div><ul class="prin">{pr}</ul></div></section>
 {band()}
@@ -395,13 +394,13 @@ def stubs():
 
 def seo_files():
     today = datetime.date.today().isoformat()
-    urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{today}</lastmod></url>' for p, _, _ in PAGES)
+    urls = ''.join(f'<url><loc>{SITE}{p}</loc><lastmod>{HELD_DATE if p.strip("/") + ".html" in HELD else today}</lastmod></url>' for p, _, _ in PAGES)
     open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     open(os.path.join(ROOT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
     lines = [f'# {NAME}', '', f'> {SUMMARY}', '', f'Contact: {EMAIL} (enquiries), {SUPPORT} (existing clients), WhatsApp {PHONE}.', '', '## Companies', '']
     lines += [f'- [{c["name"]}]({c["url"]}/): {c["line"]}. {c["about"]}' for c in CO]
     lines += ['', '## Pages', '']
-    lines += [f'- [{t.split(" | ")[0]}]({SITE}{p}): {d}' for p, t, d in PAGES]
+    lines += [f'- [{t.split(" | ")[0]}]({SITE}{p})' + ('' if p in ('/', '/about') else f': {d}') for p, t, d in PAGES]  # those two would repeat the summary above
     open(os.path.join(ROOT, 'llms.txt'), 'w').write('\n'.join(lines) + '\n')
     open(os.path.join(ROOT, INDEXNOW + '.txt'), 'w').write(INDEXNOW)
     open(os.path.join(ROOT, 'CNAME'), 'w').write('www.iviasolutions.in\n')
@@ -418,8 +417,8 @@ def chat_kb():
         SUMMARY + ' See [about the group](/about).', ['Which company do I need?', 'IVIA Marketing', 'IVIA Studio', 'IVIA Technologies'], '/about', 'About')
     for c in CO:
         add('co_' + c['key'], c['name'], (c['name'] + ' ' + c['line'] + ' ' + ' '.join(c['svcs'])).lower(),
-            [c['name'].lower(), 'what is ' + c['name'].lower()] + [s.lower() for s in c['svcs'][:4]],
-            f"**{c['name']}**: {c['line'].lower()}. {c['about']}\nVisit [{c['url'].replace('https://', '')}]({c['url']}).",
+            [c['name'].lower(), 'what is ' + c['name'].lower()] + [q for s in c['svcs'] for q in (s.lower(), s.lower().rstrip('s'))],
+            f"**{c['name']}**: {c['line']}. {c['about']}\nVisit [{c['url'].replace('https://', '')}]({c['url']}).",
             ['Which company do I need?', 'lead:Talk to the team'], c['url'], 'Visit ' + c['name'])
     add('suite', 'IVIA Suite', 'ivia suite app platform dashboard software tool login sign in features connect create advertise sell deliver learn plan',
         ['ivia suite', 'what is ivia suite', 'what does ivia suite do', 'suite login'],
@@ -427,14 +426,14 @@ def chat_kb():
         ['Which company do I need?', 'lead:Talk to the team'], '/ivia-suite', 'IVIA Suite')
     add('which', 'Which company', 'which company need choose who should i talk route help ads website app software',
         ['which company do i need', 'who should i talk to'],
-        'For ads, SEO, GEO and tracking: **IVIA Marketing**. For a website, store, app or chatbot: **IVIA Studio**. For custom software, AI agents, cloud, data or security: **IVIA Technologies**. Tell me what you want to do and I will point you to the right one.',
+        'For ads, SEO, GEO and tracking: **IVIA Marketing**. For a website, landing page, store, chatbot or WhatsApp bot: **IVIA Studio**. For AI agents inside your own tools, custom apps, commerce systems, virtual try-on, AR or VR: **IVIA Technologies**. Tell me what you want to do and I will point you to the right one.',
         ['IVIA Marketing', 'IVIA Studio', 'IVIA Technologies', 'lead:Talk to the team'])
     add('pricing', 'Pricing', 'pricing cost price quote budget how much rates fees',
         ['how much does it cost', 'pricing'],
-        'Each company quotes after a short call, because cost depends on scope. Marketing usually works on a monthly retainer, Studio on fixed project prices, and Technologies as a fixed-scope project or a dedicated monthly team. Share your goal and we will reply with a first idea of scope.',
+        'Each company quotes after a short call, because cost depends on scope. Marketing usually works on a monthly retainer, Studio on fixed project prices, and Technologies as a fixed-scope project. Share your goal and we will reply with a first idea of scope.',
         ['lead:Get a quote'], '/connect', 'Contact')
-    add('contact', 'Contact', 'contact email phone whatsapp call reach talk human team',
-        ['how do i contact you', 'phone number', 'email'],
+    add('contact', 'Contact', 'contact email phone whatsapp call reach talk human team support existing client',
+        ['how do i contact you', 'phone number', 'email', 'support', 'i need support', 'how do i get support', 'customer support', 'contact support', 'i need support with my site', 'i need support with my website', 'existing client', 'i am an existing client', 'help with my project', 'do you give support after launch'],
         f'Email **{EMAIL}** for new work, **{SUPPORT}** if you are an existing client, or WhatsApp/call **{PHONE}**. Or use the [contact form](/connect).',
         ['lead:Leave my details', 'wa:Chat on WhatsApp'], '/connect', 'Contact')
     add('moved', 'Old pages', 'old pages moved marketing site ivia solutions services meta ads google ads amazon seo blog case studies',
@@ -446,11 +445,15 @@ def chat_kb():
         'We are based in India and work remotely with clients in India and worldwide.', ['Which company do I need?'])
     add('together', 'Working together', 'together both ads and website one team combined package',
         ['can you do ads and website together', 'one team for everything'],
-        'Yes. IVIA Studio builds the site or store and IVIA Marketing runs the campaigns and tracking, under one plan with one point of contact. IVIA Technologies joins when you need custom software or AI.',
+        'Yes. IVIA Studio builds the site or store and IVIA Marketing runs the campaigns and tracking, under one plan with one point of contact. IVIA Technologies joins when you need a custom app, an AI agent or virtual try-on.',
         ['lead:Talk to the team'])
+    add('not_offered', 'Cloud, security and Salesforce', 'cloud devops cybersecurity security salesforce hubspot erp',
+        ['do you do cloud', 'do you do cloud security', 'do you do cybersecurity', 'do you do salesforce', 'do you do it support', 'it support', 'it support services', 'do you offer it support', 'do you offer it support services', 'do you do devops', 'devops engineer'],
+        'No, cloud, security, Salesforce and IT support are not services we offer. Tell us what you need and we will say if we can help.',
+        ['Which company do I need?', 'lead:Talk to the team'])
     kb = {'v': 1, 'stop': ' '.join(['the', 'a', 'an', 'is', 'are', 'do', 'does', 'you', 'your', 'i', 'me', 'my', 'we', 'to', 'of', 'for', 'and', 'or', 'in', 'on', 'with', 'can', 'what', 'how', 'it']),  # chat.js splits a string
           'syn': {'ads': 'ads marketing', 'advertising': 'ads marketing', 'website': 'website studio', 'site': 'website studio', 'store': 'store studio shopify',
-                  'app': 'app', 'software': 'software technologies', 'ai': 'ai technologies', 'price': 'pricing', 'cost': 'pricing', 'quote': 'pricing', 'kitna': 'pricing'},
+                  'app': 'app technologies', 'software': 'software technologies', 'ai': 'ai technologies', 'price': 'pricing', 'cost': 'pricing', 'quote': 'pricing', 'kitna': 'pricing'},
           'entries': ent,
           'start': {'default': ['Which company do I need?', 'What is IVIA Solutions?', 'How much does it cost?']},
           'fallback': {'group': 'I am not sure about that one. I can tell you what each IVIA company does, help you pick the right one, or pass your question to the team.',
