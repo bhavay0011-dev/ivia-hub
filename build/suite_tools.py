@@ -2,8 +2,8 @@
 A new Suite tool goes here too; build.py prints the ones that are missing."""
 
 CATALOG = '~/bidvista/OG/platform/src/suite/catalog.json'
-# not listed on purpose: a profile page, and the daily social planner while it is switched off
-LEFT_OUT = {'mix-settings', 'mix-social-autopilot'}
+# not listed on purpose: a profile page, the daily social planner while it is switched off, and Launch while it only practises
+LEFT_OUT = {'mix-settings', 'mix-social-autopilot', 'mix-launch'}
 
 STEPS = [
     ('connect', 'Connect', 'IVIA sets up your brand and your people, and connects your accounts. Then the later steps have data to work with.', [
@@ -70,11 +70,16 @@ STEPS = [
         ('g18 g39', 'Selling to businesses', 'Company accounts with quotes, credit limits and price guidance for deals.'),
         ('g40', 'Trade deals and pack prices', 'Track deals with retailers and check prices across pack sizes.'),
         ('g16', 'Store API and webhooks', 'Let your site read your products, and tell other systems when something changes.'),
-        ('g1 g8 g11 g17 g28 19 23', 'Still being set up', 'Price lists by market, cart and checkout, a marketplace repricer, search ranking by margin, a shopping chat, and selling through AI agents.'),
+        ('g1', 'Price lists by market', 'Give each market its own currency, with fixed prices or prices converted from your base price.'),
+        ('g8 g11', 'Cart and checkout', 'Price every line for the shopper\'s market and check stock before the order. Cash on delivery can be switched on.'),
+        ('19', 'Search ranking by margin', 'Let margin count as well as relevance, tested on real searches before it goes live.'),
+        ('23', 'Shopping chat', 'A shopper asks in plain words and gets in-stock products at today\'s prices.'),
+        ('g17', 'Selling through AI agents', 'A product feed and checkout that AI shopping agents can use, with their orders marked.'),
+        ('g28', 'Marketplace repricer', 'Get price suggestions inside your lowest, highest and margin limits. You approve each one and enter it on the marketplace.'),
     ]),
     ('deliver', 'Deliver', 'Orders, stock, delivery, customer care and bills.', [
         ('g15', 'Orders', 'Take in orders through the API and follow each one from hold to delivery and return.'),
-        ('29', 'One stock count', 'Reserve stock as orders come in, work out a safe number for each sales channel, and update Shopify.'),
+        ('29', 'One stock count', 'Reserve stock as orders come in, work out a safe number for each sales channel, and update Shopify once your store\'s location is set.'),
         ('28', 'Order routing', 'Choose the warehouse and carrier by cost and delivery promise.'),
         ('26', 'Late deliveries', 'Use carrier scans to spot parcels that are stuck or late, and see which customers to tell.'),
         ('g29', 'Reorders', 'Get suggested purchase orders from sales, stock and lead times.'),
