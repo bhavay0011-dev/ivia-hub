@@ -4,7 +4,7 @@ import os, re, json, html, datetime, subprocess
 import suite_tools
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 15  # bump on every CSS/JS change (cache-busting)
+V = 16  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'
@@ -66,6 +66,7 @@ FAQ = [
 PAGES = []
 I = {
     'plus': '<path d="M12 5v14M5 12h14"/>',
+    'play': '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>',
     'arrow': '<path d="M5 12h14M13 6l6 6-6 6"/>',
     'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
     'wa': '<path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.5 2 2.5 4 4.5 4.5l1.2-1.2 2 .8v1.6c-4.5.5-9-4-8.5-8.5h1.6l.8 2z"/>',
@@ -196,15 +197,23 @@ def home():
     needs = ''.join(f'<li data-r><a href="{C[k]["url"]}" data-co="{k}"><span class="nd">{E(n)}</span><span class="nt"><i></i>{E(C[k]["name"])}</span>{ic("arrow")}</a></li>' for n, k in NEEDS)
     tog = ''.join(f'<li data-r style="--d:{i * 0.12}s"><span class="tn">0{i + 1}</span><h3>{E(t)}</h3><p>{E(d)}</p></li>' for i, (t, d) in enumerate(TOGETHER))
     graph = [org_node(), {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': NAME, 'publisher': {'@id': ORG}, 'inLanguage': 'en-IN'},
-             page_node(path, title, desc), faq_node(FAQ)]
+             page_node(path, title, desc), faq_node(FAQ),
+             {'@type': 'VideoObject', '@id': SITE + '/#film', 'name': 'What IVIA does, in two and a half minutes',
+              'description': 'The IVIA film: a made-up samosa shop gets its website, ads, SEO, chat and tracking from one team.',
+              'thumbnailUrl': SITE + '/assets/film/cover.jpg', 'contentUrl': SITE + '/assets/film/ivia-film-1080.mp4',
+              'uploadDate': '2026-12-25T21:00:00+05:30', 'duration': 'PT2M30S', 'publisher': {'@id': ORG}, 'inLanguage': 'en-IN'}]
     h = head(path, title, desc, graph, cls='home') + header() + f'''<main id="main">
 <section class="hero">{orbit()}
 <div class="wrap hero-in">
 <h1 class="h-xl" data-words>Grow, launch and scale with one group</h1>
 <p class="hero-sub">IVIA Solutions is three companies under one roof: IVIA Marketing runs ads, SEO and GEO, IVIA Studio builds websites and stores, IVIA Technologies builds AI agents, commerce systems, custom apps, AR and VR.</p>
 </div>
-<div class="wrap hero-bar"><a class="cue" href="#companies">[ Scroll to explore ]</a><a class="btn dk" href="/connect">Talk to us {ic("plus")}</a>
+<div class="wrap hero-bar"><a class="cue" href="#film">[ Scroll to explore ]</a><a class="btn dk" href="/connect">Talk to us {ic("plus")}</a>
 <nav class="hero-soc" aria-label="Quick contact"><a href="mailto:{EMAIL}">Email</a><a href="https://wa.me/{WA}">WhatsApp</a></nav></div></section>
+<section class="sec" id="film"><div class="wrap">
+<div class="sec-head"><p class="kicker">The film</p><h2 class="h2" data-words>You bring the idea. We'll do the rest.</h2><p class="muted" data-r>What IVIA does, in two and a half minutes. Best with sound.</p></div>
+<div class="film" data-r><video controls playsinline preload="none" poster="/assets/film/cover.jpg" width="1920" height="1080" aria-label="The IVIA film, 2 minutes 30 seconds. Music and on-screen text, no speech."><source src="/assets/film/ivia-film-720.mp4" type="video/mp4" media="(max-width:900px)"><source src="/assets/film/ivia-film-1080.mp4" type="video/mp4"></video>
+<button class="btn wh film-b" type="button" aria-label="Play the film, 2 minutes 30 seconds" hidden>{ic("play")}<span>Play the film</span><small>2:30</small></button></div></div></section>
 <section class="sec" id="companies"><div class="wrap">
 <div class="sec-head"><p class="kicker">The group</p><h2 class="h2" data-words>Three companies, one standard</h2><p class="muted" data-r>Pick the door that matches what you need.</p></div>
 <div class="doors">{doors}</div>

@@ -141,6 +141,16 @@ p.muted{margin-top:20px;max-width:46ch}
 .sticky{position:sticky;top:110px}
 @media (max-width:900px){.two{grid-template-columns:1fr}.sticky{position:static}}
 
+/* film: our own cover and play button; the browser's own controls take over once it plays */
+#film{padding-bottom:0}
+.film{position:relative;border-radius:var(--r);overflow:hidden;background:var(--st)}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.film-b{position:absolute;left:clamp(14px,2.6vw,36px);top:clamp(14px,2.6vw,36px)}
+.film-b[hidden]{display:none}
+.film-b small{font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}
+.btn.film-b:hover .ic{transform:none}
+@media (max-width:700px){.film-b{left:auto;top:auto;right:14px;bottom:14px;width:56px;min-height:56px;padding:0;border-radius:50%}.film-b span,.film-b small{display:none}}
+
 /* doors: three company panels; the hovered one widens and fills with its colour */
 .doors{display:flex;gap:12px;min-height:min(78vh,720px)}
 .door{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;padding:28px;border-radius:var(--r);background:#fff;border:1px solid var(--ln);overflow:hidden;isolation:isolate;transition:flex-grow .9s var(--e),color .5s .1s}

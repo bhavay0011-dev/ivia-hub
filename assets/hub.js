@@ -147,6 +147,14 @@
     requestAnimationFrame(loop);
   });
 
+  /* ---------- film: nothing downloads until Play is pressed */
+  safe(function () {
+    var f = $('.film'); if (!f) return;
+    var v = $('video', f), b = $('button', f);
+    v.controls = false; b.hidden = false;
+    f.addEventListener('click', function () { if (b.hidden) return; b.hidden = true; v.controls = true; v.focus(); var p = v.play(); if (p) p.catch(function () {}); });
+  });
+
   /* ---------- doors on touch screens: the door in the middle of the screen fills with its colour */
   safe(function () {
     var doors = $$('.door'); if (!doors.length || !lite || !('IntersectionObserver' in W)) return;
