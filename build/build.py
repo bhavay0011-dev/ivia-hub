@@ -199,7 +199,7 @@ def home():
     graph = [org_node(), {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': NAME, 'publisher': {'@id': ORG}, 'inLanguage': 'en-IN'},
              page_node(path, title, desc), faq_node(FAQ),
              {'@type': 'VideoObject', '@id': SITE + '/#film', 'name': 'What IVIA does, in two and a half minutes',
-              'description': 'The IVIA film: a made-up samosa shop gets its website, ads, SEO, chat and tracking from one team.',
+              'description': 'What IVIA does: a made-up samosa shop gets its website, ads, SEO, chat and tracking from one team.',
               'thumbnailUrl': SITE + '/assets/film/cover.jpg', 'contentUrl': SITE + '/assets/film/ivia-film-1080.mp4',
               'uploadDate': '2026-12-25T21:00:00+05:30', 'duration': 'PT2M30S', 'publisher': {'@id': ORG}, 'inLanguage': 'en-IN'}]
     h = head(path, title, desc, graph, cls='home') + header() + f'''<main id="main">
@@ -211,9 +211,9 @@ def home():
 <div class="wrap hero-bar"><a class="cue" href="#film">[ Scroll to explore ]</a><a class="btn dk" href="/connect">Talk to us {ic("plus")}</a>
 <nav class="hero-soc" aria-label="Quick contact"><a href="mailto:{EMAIL}">Email</a><a href="https://wa.me/{WA}">WhatsApp</a></nav></div></section>
 <section class="sec" id="film"><div class="wrap">
-<div class="sec-head"><p class="kicker">The film</p><h2 class="h2" data-words>You bring the idea. We'll do the rest.</h2><p class="muted" data-r>What IVIA does, in two and a half minutes. Best with sound.</p></div>
-<div class="film" data-r><video controls playsinline preload="none" poster="/assets/film/cover.jpg" width="1920" height="1080" aria-label="The IVIA film, 2 minutes 30 seconds. Music and on-screen text, no speech."><source src="/assets/film/ivia-film-720.mp4" type="video/mp4" media="(max-width:900px)"><source src="/assets/film/ivia-film-1080.mp4" type="video/mp4"></video>
-<button class="btn wh film-b" type="button" aria-label="Play the film, 2 minutes 30 seconds" hidden>{ic("play")}<span>Play the film</span><small>2:30</small></button></div></div></section>
+<div class="sec-head"><p class="kicker">What we do</p><h2 class="h2" data-words>You bring the idea. We'll do the rest.</h2><p class="muted" data-r>See it in two and a half minutes. Best with sound.</p></div>
+<div class="film" data-r><video controls playsinline preload="none" poster="/assets/film/cover.jpg" width="1920" height="1080" aria-label="What we do, a video of 2 minutes 30 seconds. Music and on-screen text, no speech."><source src="/assets/film/ivia-film-720.mp4" type="video/mp4" media="(max-width:900px)"><source src="/assets/film/ivia-film-1080.mp4" type="video/mp4"></video>
+<button class="btn wh film-b" type="button" aria-label="Watch what we do, 2 minutes 30 seconds" hidden>{ic("play")}<span>Watch what we do</span><small>2:30</small></button></div></div></section>
 <section class="sec" id="companies"><div class="wrap">
 <div class="sec-head"><p class="kicker">The group</p><h2 class="h2" data-words>Three companies, one standard</h2><p class="muted" data-r>Pick the door that matches what you need.</p></div>
 <div class="doors">{doors}</div>
