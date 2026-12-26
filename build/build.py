@@ -4,7 +4,7 @@ import os, re, json, html, datetime, subprocess
 import suite_tools
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 17  # bump on every CSS/JS change (cache-busting)
+V = 18  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'
@@ -65,7 +65,7 @@ TOGETHER = [
 
 FAQ = [
     ('Who runs IVIA Solutions?', f'{LEGAL}, a limited liability partnership registered in India. {BRANDS}'),
-    ('Where is IVIA Solutions based?', 'In India. All three brands work remotely with clients in India and worldwide, over video calls, WhatsApp and email.'),
+    ('Where is IVIA Solutions based?', 'In India. We meet clients at their offices in and around Pune, and work with clients elsewhere in India and worldwide over video calls, WhatsApp and email.'),
     ('How do I contact IVIA Solutions?', f'Email {EMAIL} for new work, {SUPPORT} if you are an existing client, or WhatsApp or call {PHONE}.'),
     ('Where did the old iviasolutions.in marketing pages go?', 'They moved to marketing.iviasolutions.in, the new home of IVIA Marketing. Old links redirect automatically to the same page there.'),
 ]
@@ -112,10 +112,10 @@ def head(path, title, desc, graph, cls='', robots='index,follow,max-image-previe
 <meta name="theme-color" content="#f1f0ec">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}">
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og-image.jpg">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og-image-2.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}">
-<meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{SITE}/og-image.jpg">
+<meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{SITE}/og-image-2.jpg">
 <link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..600&display=swap">
@@ -513,7 +513,7 @@ def chat_kb():
         ['IVIA Marketing', 'lead:Talk to the team'], MKT, 'IVIA Marketing')
     add('location', 'Location', 'where located based india office city country remote worldwide',
         ['where are you based', 'do you work with international clients'],
-        f'We are based in India and work remotely with clients in India and worldwide. Registered office: {LEGAL}, {ADDRESS}.', ['Which brand do I need?'])
+        f'We are based in India. We meet clients at their offices in and around Pune, and work with clients elsewhere in India and worldwide over video calls, WhatsApp and email. Registered office: {LEGAL}, {ADDRESS}.', ['Which brand do I need?'])
     add('together', 'Working together', 'together both ads and website one team combined package',
         ['can you do ads and website together', 'one team for everything'],
         'Yes. IVIA Studio builds the site or store and IVIA Marketing runs the campaigns and tracking, under one plan with one point of contact. IVIA Technologies joins when you need a custom app, an AI agent or virtual try-on.',
