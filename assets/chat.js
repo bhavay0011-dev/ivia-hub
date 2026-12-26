@@ -24,7 +24,7 @@ var IVIA_CHAT = {
   var C = IVIA_CHAT, D = document, W = window;
   if (W.__ivc) return; W.__ivc = 1;
   var SRC = (D.currentScript && D.currentScript.src) || 'chat.js';
-  var KB_URL = SRC.replace(/chat(bot)?\.js(\?.*)?$/, 'chat-kb.js') + '?v=3';
+  var KB_URL = SRC.replace(/chat(bot)?\.js(\?.*)?$/, 'chat-kb.js') + '?v=4';
 
   function start() {
   var body = D.body;
@@ -44,7 +44,7 @@ var IVIA_CHAT = {
       hello: "Hi! I'm **Ivvy**, the assistant for IVIA Technologies. Ask me about AI agents, commerce, websites and apps, virtual try-on, AR or VR, or tell me what you want to build.",
       ph: 'Ask about AI agents, apps, AR…', tip: "Hi, I'm Ivvy. Planning an AI, commerce or app project? Ask me." },
     group: { name: 'Ivvy <em>by IVIA Solutions</em>', short: 'Ivvy', av: '<span class="eyes"><i></i><i></i></span>', avc: '',
-      hello: "Hi! I'm **Ivvy**. IVIA Solutions has three companies: **IVIA Marketing** (ads and growth), **IVIA Studio** (websites and stores) and **IVIA Technologies** (AI agents, commerce, apps, AR and VR). Tell me what you need and I'll point you to the right team.",
+      hello: "Hi! I'm **Ivvy**. IVIA Solutions has three brands: **IVIA Marketing** (ads and growth), **IVIA Studio** (websites and stores) and **IVIA Technologies** (AI agents, commerce, apps, AR and VR). Tell me what you need and I'll point you to the right team.",
       ph: 'Ask Ivvy which IVIA team fits…', tip: "Hi, I'm Ivvy. Not sure which IVIA company you need? Ask me." },
     ivia: { name: 'Ivvy <em>by ivia solutions</em>', short: 'Ivvy', av: '<span class="eyes"><i></i><i></i></span>', avc: '',
       hello: "Hi! I'm **Ivvy**, ivia's assistant. Ask me anything about our services, pricing, results or Bidvista, or tell me what you're trying to grow.",
