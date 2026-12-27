@@ -25,7 +25,7 @@
     var seen = null;
     var play = function (h) {
       var inner = $$('.w > span', h);
-      if (M && M.animate) M.animate(inner, { y: ['105%', '0%'] }, { duration: 1.1, delay: M.stagger(0.07, { startDelay: h.tagName === 'H1' ? (h.closest('.hero') ? 1.9 : 0.2) : 0 }), ease: [0.76, 0, 0.24, 1] });
+      if (M && M.animate) M.animate(inner, { y: ['105%', '0%'] }, { duration: 1.1, delay: M.stagger(0.07, { startDelay: h.tagName === 'H1' ? 0.05 : 0 }), ease: [0.76, 0, 0.24, 1] });
       else inner.forEach(function (s, i) { s.style.transition = 'transform 1.1s cubic-bezier(.76,0,.24,1) ' + (i * 0.07) + 's'; s.style.transform = 'none'; });
     };
     if (!calm && 'IntersectionObserver' in W) seen = new IntersectionObserver(function (es) {

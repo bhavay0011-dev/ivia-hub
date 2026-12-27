@@ -4,7 +4,7 @@ import os, re, json, html, datetime, subprocess
 import suite_tools
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 18  # bump on every CSS/JS change (cache-busting)
+V = 19  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'
@@ -213,7 +213,7 @@ def home():
     h = head(path, title, desc, graph, cls='home') + header() + f'''<main id="main">
 <section class="hero">{orbit()}
 <div class="wrap hero-in">
-<h1 class="h-xl" data-words>Grow, launch and scale with one team</h1>
+<h1 class="h-xl" data-words>Marketing, websites and AI from one team</h1>
 <p class="hero-sub">IVIA Solutions is one team with three brands: IVIA Marketing runs ads, SEO and GEO, IVIA Studio builds websites and stores, IVIA Technologies builds AI agents, commerce systems, custom apps, AR and VR.</p>
 </div>
 <div class="wrap hero-bar"><a class="cue" href="#film">[ Scroll to explore ]</a><a class="btn dk" href="/connect">Talk to us {ic("plus")}</a>
