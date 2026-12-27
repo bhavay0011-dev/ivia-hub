@@ -3,7 +3,7 @@ A new Suite tool goes here too; build.py prints the ones that are missing."""
 
 CATALOG = '~/bidvista/OG/platform/src/suite/catalog.json'
 # not listed on purpose: a profile page, the daily social planner while it is switched off, Launch while it only practises,
-# and SEO King while only IVIA's team can open it
+# and SEO King, which is not announced on the public page yet
 LEFT_OUT = {'mix-settings', 'mix-social-autopilot', 'mix-launch', 'mix-seoking'}
 
 STEPS = [
