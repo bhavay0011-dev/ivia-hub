@@ -1,1 +1,0 @@
-import{Ht as e,Rt as t}from"./index-P0guilrA.js";import{t as n,yt as r}from"./CartesianChart-B3j1RiGF.js";var i=e(t()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(n,{chartName:`AreaChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:r,categoricalChartProps:e,ref:t}));export{o as t};

@@ -5,8 +5,8 @@
   "start_url": "/suite/",
   "scope": "/suite/",
   "display": "standalone",
-  "background_color": "#0B1020",
-  "theme_color": "#0B1020",
+  "background_color": "#fdf9f6",
+  "theme_color": "#ffffff",
   "icons": [
     { "src": "/suite/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "/suite/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
