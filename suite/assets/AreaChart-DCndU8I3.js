@@ -1,1 +1,0 @@
-import{Zt as e,tn as t}from"./index-CMDBmTjO.js";import{t as n,yt as r}from"./CartesianChart-RREosHY9.js";var i=t(e()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(n,{chartName:`AreaChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:r,categoricalChartProps:e,ref:t}));export{o as t};
