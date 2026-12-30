@@ -355,3 +355,7 @@ p.muted{margin-top:20px;max-width:46ch}
 /* orbit sits in the hero's flow above the copy, so rings and labels can never cross the text */
 .orbit{position:relative;left:auto;top:auto;transform:none;flex:1 1 0;min-height:44vh;width:62%;height:auto;align-self:flex-end;margin-right:3vw}
 @media (max-width:900px){.orbit{left:auto;top:auto;width:100%;margin-right:0;min-height:42vh}}
+
+/* every screen size: small links are easy to tap, and the hero's bottom row stacks on the narrowest phones */
+.crumbs a,.hero-soc a{padding-block:6px;margin-block:-6px}
+@media (max-width:360px){.hero-bar{grid-template-columns:1fr;row-gap:14px}.hero-bar .hero-soc{justify-self:start}}

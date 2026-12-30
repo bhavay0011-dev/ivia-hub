@@ -4,7 +4,7 @@ import os, re, json, html, datetime, subprocess
 import suite_tools
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = 19  # bump on every CSS/JS change (cache-busting)
+V = 20  # bump on every CSS/JS change (cache-busting)
 SITE = 'https://www.iviasolutions.in'
 MKT = 'https://marketing.iviasolutions.in'
 NAME = 'IVIA Solutions'
