@@ -2,6 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // The Suite moved here from www.iviasolutions.in/suite/ on 30 Dec 2026: the old address forwards, with the page kept.
+      // Pins and saved plans live per address, so carry.html takes them along first. Sign-ins do not travel.
+      if (location.hostname === "www.iviasolutions.in") {
+        const to = "https://suite.iviasolutions.in", go = () => location.replace(to + "/" + location.search + location.hash)
+        document.documentElement.style.display = "none"
+        const mine = Object.entries(localStorage).filter(([k]) => /^ivia-(mmm:|suite\.favs$|suite:guide-open$)/.test(k))
+        if (!mine.length || localStorage.getItem("ivia-suite:moved")) go()
+        else {
+          addEventListener("message", (e) => { if (e.origin === to) { localStorage.setItem("ivia-suite:moved", "1"); go() } })
+          const f = document.createElement("iframe")
+          f.onload = () => f.contentWindow.postMessage(mine, to)
+          f.src = to + "/carry"
+          document.documentElement.append(f)
+          setTimeout(go, 4000)
+        }
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>IVIA Suite</title>
     <meta name="robots" content="noindex" />

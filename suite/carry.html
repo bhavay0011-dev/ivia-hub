@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>IVIA Suite</title>
+<script>
+// Takes over pins and saved plans from the Suite's old address (see index.html). Only that address may send, only these keys, and never over newer ones.
+addEventListener("message", (e) => {
+  if (e.origin !== "https://www.iviasolutions.in" || !Array.isArray(e.data)) return
+  for (const [k, v] of e.data) if (/^ivia-(mmm:|suite\.favs$|suite:guide-open$)/.test(k) && typeof v === "string" && localStorage.getItem(k) === null) localStorage.setItem(k, v)
+  e.source.postMessage("ok", e.origin)
+})
+</script>
+</html>
