@@ -1,0 +1,1 @@
+import{Zt as e,tn as t}from"./index-CLEz7-Eb.js";import{t as n,yt as r}from"./CartesianChart-DVBtA-rN.js";var i=t(e()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(n,{chartName:`LineChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:r,categoricalChartProps:e,ref:t}));export{o as t};
