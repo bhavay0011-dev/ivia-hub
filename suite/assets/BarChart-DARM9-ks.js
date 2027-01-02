@@ -1,1 +1,0 @@
-import{An as e,En as t}from"./index-CaOAb3Og.js";import{t as n,yt as r}from"./CartesianChart-_Qx_nwbP.js";var i=e(t()),a=[`axis`,`item`],o=(0,i.forwardRef)((e,t)=>i.createElement(n,{chartName:`BarChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:r,categoricalChartProps:e,ref:t}));export{o as t};
