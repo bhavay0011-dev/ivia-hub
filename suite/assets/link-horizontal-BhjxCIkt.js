@@ -1,0 +1,2 @@
+/*! Copyright 2026-2027 IVIA Marketing Solutions LLP. All rights reserved. Copying or reverse engineering is not allowed: https://www.iviasolutions.in/use-policy | Build 202701020957 */
+import{vn as e}from"./index-rCtdqdxQ.js";var t={name:`link-horizontal`,size:24,node:[[`path`,{d:`M9 17H7A5 5 0 0 1 7 7h2`,key:`8i5ue5`}],[`path`,{d:`M15 7h2a5 5 0 1 1 0 10h-2`,key:`1b9ql8`}],[`line`,{x1:`8`,x2:`16`,y1:`12`,y2:`12`,key:`1jonct`}]],aliases:[`link-2`]};t.node;var n=e(t);export{n as t};

@@ -1,1 +1,0 @@
-import{Mn as e,On as t}from"./index-CqZZPYo0.js";import{t as n,yt as r}from"./CartesianChart-CxGcSXzy.js";var i=e(t()),a=[`axis`],o=(0,i.forwardRef)((e,t)=>i.createElement(n,{chartName:`AreaChart`,defaultTooltipEventType:`axis`,validateTooltipEventTypes:a,tooltipPayloadSearcher:r,categoricalChartProps:e,ref:t}));export{o as t};
